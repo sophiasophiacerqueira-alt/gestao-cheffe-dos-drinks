@@ -4,13 +4,13 @@ App web de gestão da **Cheffe dos Drinks** — bartenders profissionais no Lito
 
 ## O que o app faz
 
-- **Início** — próximo evento, números do mês, faturamento, lista do que comprar e pagamentos a receber.
-- **Agenda** — eventos com cliente, data, cidade, status (orçamento, confirmado, realizado, cancelado) e pagamento.
-- **Cardápio** — os drinks da casa com a receita por dose, que o app usa para calcular os insumos.
+- **Início** — próximo evento, números do mês, faturamento, lista do que comprar, pagamentos a receber e a equipe.
+- **Agenda** — eventos com cliente, data, cidade, status (orçamento, confirmado, realizado, cancelado) e pagamento. Cada evento é bar com bartender e drinks ou aluguel de balcão.
+- **Cardápio** — drinks com e sem álcool, com a receita por dose que o app usa para calcular os insumos. Dá para cadastrar drinks novos.
 - **Estoque** — preço e quantidade de cada insumo e lista de compras para os próximos 7, 14 ou 30 dias.
 - **Fotos** — galeria do bar montado nos eventos.
 
-Cálculo dos drinks: adultos que bebem × horas de bar × drinks por pessoa por hora, divididos entre os drinks escolhidos, com 10% de margem na compra.
+Cálculo dos drinks: adultos que bebem × horas de bar × drinks por pessoa por hora, divididos entre os drinks com álcool escolhidos. As pessoas sem álcool entram do mesmo jeito nos drinks sem álcool. Na compra entra 10% de margem.
 
 ## Como abrir
 

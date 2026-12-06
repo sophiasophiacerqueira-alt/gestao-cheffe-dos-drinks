@@ -50,6 +50,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .st-orcamento{border:1px dashed var(--mut);color:var(--mut)}
 .st-confirmado{background:var(--ac);color:var(--on)}
 .st-realizado{background:var(--soft);color:var(--ink)}
+.st-balcao{border-color:var(--ac);color:var(--ac)}
+.chip.sa{background:var(--soft);color:var(--ink)}
 .st-cancelado{border-color:var(--line);color:var(--mut);text-decoration:line-through}
 .pg-ok{color:var(--ac);padding-inline:4px}
 .pg-falta{background:var(--warnbg);color:var(--warn)}
@@ -187,6 +189,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lr:hover{background:var(--soft)}
 .lr b{display:block;font-weight:500}
 .lr .mut{display:block;font-size:14px}
+.equipe{padding:0 max(5vw,16px) clamp(30px,4vw,56px)}
+.equipe-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(18px,3vw,28px);background:var(--n0);color:var(--mint);border-radius:4px}
+.equipe figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.equipe img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.equipe h2{font-size:clamp(28px,3.4vw,40px);text-transform:uppercase;letter-spacing:.06em;color:var(--mint)}
+.equipe p{margin-top:10px;color:rgba(218,241,222,.86);max-width:52ch}
+@media(max-width:700px){.equipe-in{grid-template-columns:minmax(0,1fr)}.equipe figure{aspect-ratio:1}}
 </style>
 <section class="view" id="v-inicio">
  <div class="hero">
@@ -207,6 +216,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
    <section><div class="blk-h"><h2 class="sec-t">Faturamento</h2><span class="mut sm">por mês do evento</span></div><p class="achado" id="fat-a"></p><div class="fat" id="fat"></div><div class="leg"><span><i class="c1"></i>Recebido</span><span><i class="c2"></i>A receber</span><span><i class="c3"></i>Em orçamento</span></div></section>
    <section><div class="blk-h"><h2 class="sec-t">Para comprar</h2><span class="mut sm">eventos confirmados dos próximos 14 dias</span></div><div id="comp"></div></section>
    <section><div class="blk-h"><h2 class="sec-t">A receber</h2><b class="num" id="rec-t"></b></div><ul class="lst" id="rec"></ul></section>
+  </div>
+ </div>
+ <div class="equipe">
+  <div class="equipe-in">
+   <figure><img src="fotos/p/equipe.jpg" srcset="fotos/p/equipe.jpg 480w, fotos/g/equipe.jpg 900w" sizes="(max-width:700px) 92vw, 420px" width="480" height="853" alt="A equipe da Cheffe dos Drinks uniformizada, ao lado do balcão montado" loading="lazy"></figure>
+   <div><span class="lbl-n">Quem faz o bar</span><h2>A equipe</h2><p>Bartenders uniformizados, de colete e gravata-borboleta, que montam o balcão e servem do primeiro ao último drink da festa.</p><div class="row"><a class="btn mint" href="#fotos">Ver fotos do bar</a></div></div>
   </div>
  </div>
 </section>
@@ -253,14 +268,19 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card .d{font-size:14px;color:var(--mut)}
 .card .dose{font-size:14px}
 .card .go{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:var(--ac)}
-@media(max-width:999px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card.wide{grid-column:span 2;flex-direction:row}.card.wide .ph{flex:0 0 42%;aspect-ratio:auto;min-height:230px}}
+@media(max-width:999px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card .ph{position:relative}
+.card .tag{position:absolute;left:10px;top:10px;padding:2px 10px;border-radius:999px;background:var(--mint);color:var(--n0);font-size:13px}
+.card.novo{display:grid;place-content:center;justify-items:center;gap:10px;min-height:220px;border-style:dashed;color:var(--ac);font-weight:500}
+.card.novo svg.i{width:30px;height:30px}
 @media(max-width:599px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .bd{padding:12px}.card .h{font-size:18px}.card .dose{display:none}}
 .regra{max-width:1240px;margin:22px auto 0;font-size:15px;color:var(--mut)}
 </style>
 <section class="view band" id="v-cardapio" hidden>
- <div class="vh"><div><h2>Cardápio da casa</h2><p>Os drinks servidos no bar, com a receita por dose que o app usa para calcular os insumos. Toque num drink para ajustar a receita.</p></div></div>
+ <div class="vh"><div><h2>Cardápio da casa</h2><p>Os drinks servidos no bar, com e sem álcool, e a receita por dose que o app usa para calcular os insumos. Toque num drink para ajustar a receita.</p></div><button class="btn" type="button" id="nd-abrir"><svg class="i" aria-hidden="true"><use href="#i-mais"/></svg>Novo drink</button></div>
+ <div class="tb"><div class="seg" role="group" aria-label="Tipo de drink"><button type="button" data-ca="todos" aria-pressed="true">Todos</button><button type="button" data-ca="com" aria-pressed="false">Com álcool</button><button type="button" data-ca="sem" aria-pressed="false">Sem álcool</button></div></div>
  <div class="cards" id="cards"></div>
- <p class="regra">Como o cálculo funciona: adultos que bebem × horas de bar × drinks por pessoa por hora (1 por padrão), divididos por igual entre os drinks escolhidos no evento. Na compra entra 10% de margem.</p>
+ <p class="regra">Como o cálculo funciona: adultos que bebem × horas de bar × drinks por pessoa por hora (1 por padrão), divididos entre os drinks com álcool escolhidos no evento. As pessoas que não bebem álcool, como crianças, entram do mesmo jeito nos drinks sem álcool. Na compra entra 10% de margem.</p>
 </section>
 
 <style>
@@ -361,6 +381,12 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
 .fs legend{padding:0 10px 0 0}
 .dchips{display:flex;flex-wrap:wrap;gap:8px}
 .dchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.dgrp{display:grid;gap:6px}
+.dgrp+.dgrp{margin-top:12px}
+.dgrp span{font-size:13px;color:var(--mut)}
+.dica{font-size:13px;color:var(--mut);margin-top:4px}
+.nd-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+@media(max-width:520px){.nd-g{grid-template-columns:minmax(0,1fr)}}
 .dchip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .err{color:light-dark(#A1291F,#F2B8B5);font-size:14px}
 .prev-c{flex:1 1 220px;font-size:14px;color:var(--mut)}
@@ -393,6 +419,7 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
   <div class="db">
    <div class="fg">
     <div class="f full"><label for="fe-cliente">Cliente</label><input id="fe-cliente" autocomplete="off"></div>
+    <div class="f full"><label for="fe-servico">Serviço</label><select id="fe-servico"><option value="bar">Bar com bartender e drinks</option><option value="balcao">Aluguel de balcão</option></select></div>
     <div class="f"><label for="fe-tipo">Tipo de evento</label><select id="fe-tipo"></select></div>
     <div class="f"><label for="fe-status">Status</label><select id="fe-status"></select></div>
     <div class="f"><label for="fe-data">Data</label><input id="fe-data" type="date"></div>
@@ -402,13 +429,21 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
     <div class="f"><label for="fe-contato">Contato</label><input id="fe-contato" placeholder="Telefone ou @" autocomplete="off"></div>
     <div class="f"><label for="fe-origem">Chegou por</label><select id="fe-origem"></select></div>
    </div>
-   <fieldset class="fs"><legend class="mini">Bar</legend>
-    <div class="fg tri">
+   <fieldset class="fs" id="fs-balcao" hidden><legend class="mini">Aluguel de balcão</legend>
+    <div class="fg">
+     <div class="f"><label for="fe-entrega">Entrega</label><select id="fe-entrega"><option>A Cheffe entrega e monta</option><option>O cliente retira</option></select></div>
+     <div class="f"><label for="fe-devolucao">Devolução do balcão</label><input id="fe-devolucao" type="date"></div>
+    </div>
+    <p class="dica">Só o balcão, sem bartender e sem drinks: o app não calcula insumos para este evento.</p>
+   </fieldset>
+   <fieldset class="fs" id="fs-bar"><legend class="mini">Bar</legend>
+    <div class="fg">
      <div class="f"><label for="fe-adultos">Adultos que bebem</label><input id="fe-adultos" type="number" min="0" step="1" inputmode="numeric"></div>
+     <div class="f"><label for="fe-semAlc">Pessoas sem álcool</label><input id="fe-semAlc" type="number" min="0" step="1" inputmode="numeric"><p class="dica">Crianças e quem não bebe</p></div>
      <div class="f"><label for="fe-horas">Horas de bar</label><input id="fe-horas" type="number" min="0" step="0.5" inputmode="decimal"></div>
      <div class="f"><label for="fe-taxa">Drinks por pessoa/hora</label><input id="fe-taxa" type="number" min="0" step="0.25" inputmode="decimal"></div>
     </div>
-    <div><p class="lab" id="fe-dl">Drinks do evento</p><div class="dchips" id="fe-drinks" role="group" aria-labelledby="fe-dl"></div></div>
+    <div><p class="lab" id="fe-dl">Drinks do evento</p><div id="fe-drinks" role="group" aria-labelledby="fe-dl"></div></div>
     <div class="f"><label for="fe-vodka">Caipirinhas: <output id="fe-vo" for="fe-vodka"></output></label><input id="fe-vodka" type="range" min="0" max="100" step="10"></div>
    </fieldset>
    <fieldset class="fs"><legend class="mini">Valores</legend>
@@ -432,7 +467,26 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
  <div class="dh"><span class="mini">Receita por dose</span><button type="button" class="ib" data-close aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="dr-ph" id="dr-ph"></div>
  <div class="db"><div><h2 class="dlg-t" id="dr-t"></h2><p class="mut" id="dr-d"></p></div><div class="rec" id="dr-rec"></div><p class="mut sm" id="dr-c"></p></div>
- <div class="df"><button type="button" class="btn out" id="dr-pad">Restaurar padrão</button><button type="button" class="btn" id="dr-ok">Salvar receita</button></div>
+ <div class="df"><button type="button" class="btn out" id="dr-del" hidden><svg class="i" aria-hidden="true"><use href="#i-lixo"/></svg><span>Excluir drink</span></button><button type="button" class="btn out" id="dr-pad">Restaurar padrão</button><button type="button" class="btn" id="dr-ok">Salvar receita</button></div>
+</dialog>
+
+<dialog id="dlg-nd" aria-labelledby="nd-t">
+ <form id="f-nd" novalidate>
+  <div class="dh"><h2 class="dlg-t" id="nd-t">Novo drink</h2><button type="button" class="ib" data-close aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+   <div class="fg">
+    <div class="f full"><label for="nd-nome">Nome do drink</label><input id="nd-nome" autocomplete="off" placeholder="Ex.: Limonada de morango"></div>
+    <div class="f full"><label for="nd-desc">Descrição</label><input id="nd-desc" autocomplete="off" placeholder="O que vai no copo"></div>
+    <div class="f"><label for="nd-tipo">Tipo</label><select id="nd-tipo"><option value="sem">Sem álcool</option><option value="com">Com álcool</option></select></div>
+   </div>
+   <fieldset class="fs"><legend class="mini">Receita por dose</legend>
+    <p class="dica">Preencha só o que vai no drink. O resto pode ficar vazio.</p>
+    <div class="nd-g" id="nd-rec"></div>
+   </fieldset>
+   <p class="err" id="nd-err" hidden>Dê um nome ao drink e preencha ao menos um item da receita.</p>
+  </div>
+  <div class="df"><button type="button" class="btn out" data-close>Cancelar</button><button class="btn" type="submit">Salvar drink</button></div>
+ </form>
 </dialog>
 
 <dialog id="dlg-cp" aria-labelledby="cp-t">
@@ -479,19 +533,32 @@ const INS=[
 {id:'cachaca',n:'Pinga (cachaça)',s:'pinga',b:'ml',c:['garrafa 965 ml','garrafas 965 ml'],por:965},
 {id:'vinho',n:'Vinho tinto suave',s:'vinho',b:'ml',c:['garrafa 750 ml','garrafas 750 ml'],por:750},
 {id:'leite',n:'Leite condensado',s:'leite condensado',b:'g',c:['caixa 395 g','caixas 395 g'],por:395},
+{id:'melancia',n:'Melancia',s:'melancia',b:'g',c:['melancia','melancias'],cd:'unidade, cerca de 6 kg de fruta limpa',por:6000},
+{id:'refri',n:'Refrigerante de limão',s:'refrigerante',b:'ml',c:['garrafa 2 L','garrafas 2 L'],por:2000},
 {id:'gelo',n:'Gelo',s:'gelo',b:'g',c:['saco 5 kg','sacos 5 kg'],por:5000},
 {id:'copo',n:'Copo descartável 300 ml',s:'copo',b:'un',c:['pacote 100 un','pacotes 100 un'],por:100}];
 const INK=Object.fromEntries(INS.map(i=>[i.id,i]));
 /* receita padrão por dose; "dest" é vodka ou pinga, dividido pela proporção do evento */
 const DR=[
-{id:'limao',n:'Caipirinha de limão',d:'Limão picado, açúcar, gelo e vodka ou pinga',f:'limao',r:{limao:1,acucar:25,dest:50,gelo:200,copo:1}},
-{id:'maracuja',n:'Caipirinha de maracujá',d:'Maracujá, açúcar, gelo e vodka ou pinga',f:'maracuja',r:{maracuja:.5,acucar:25,dest:50,gelo:200,copo:1}},
-{id:'morango',n:'Caipirinha de morango',d:'Morango picado, açúcar, gelo e vodka ou pinga',f:'morango',r:{morango:100,acucar:25,dest:50,gelo:200,copo:1}},
-{id:'abacaxi',n:'Caipirinha de abacaxi',d:'Abacaxi picado, açúcar, gelo e vodka ou pinga',f:'abacaxi',r:{abacaxi:100,acucar:20,dest:50,gelo:200,copo:1}},
-{id:'batida',n:'Batida de vinho',d:'Vinho com leite condensado, batido com gelo',f:'',r:{vinho:100,leite:50,gelo:200,copo:1}}];
-const DRK=Object.fromEntries(DR.map(d=>[d.id,d]));
+{id:'limao',n:'Caipirinha de limão',d:'Limão picado, açúcar, gelo e vodka ou pinga',f:'limao',a:true,r:{limao:1,acucar:25,dest:50,gelo:200,copo:1}},
+{id:'maracuja',n:'Caipirinha de maracujá',d:'Maracujá, açúcar, gelo e vodka ou pinga',f:'maracuja',a:true,r:{maracuja:.5,acucar:25,dest:50,gelo:200,copo:1}},
+{id:'morango',n:'Caipirinha de morango',d:'Morango picado, açúcar, gelo e vodka ou pinga',f:'morango',a:true,r:{morango:100,acucar:25,dest:50,gelo:200,copo:1}},
+{id:'abacaxi',n:'Caipirinha de abacaxi',d:'Abacaxi picado, açúcar, gelo e vodka ou pinga',f:'abacaxi',a:true,r:{abacaxi:100,acucar:20,dest:50,gelo:200,copo:1}},
+{id:'batida',n:'Batida de vinho',d:'Vinho com leite condensado, batido com gelo',f:'',a:true,cor:['#C45C7E','#6A1E39'],r:{vinho:100,leite:50,gelo:200,copo:1}},
+{id:'limonada',n:'Limonada suíça',d:'Limão batido com leite condensado, açúcar e gelo',f:'',a:false,cor:['#EEF3C9','#9DB25A'],r:{limao:1,leite:30,acucar:15,gelo:200,copo:1}},
+{id:'maracuja-loko',n:'Maracujá loko',d:'Maracujá com leite condensado, gelo e refrigerante de limão',f:'',a:false,cor:['#F7CF5B','#C9861A'],r:{maracuja:.5,leite:30,refri:80,gelo:200,copo:1}},
+{id:'coquetel',n:'Coquetel de frutas',d:'Morango, abacaxi e maracujá com açúcar e gelo',f:'',a:false,cor:['#F49A76','#B23A3A'],r:{morango:50,abacaxi:50,maracuja:.25,acucar:20,gelo:200,copo:1}},
+{id:'melancia',n:'Frescor de melancia',d:'Melancia batida com limão, açúcar e gelo',f:'',a:false,cor:['#F58C99','#B8344B'],r:{melancia:150,limao:.5,acucar:15,gelo:200,copo:1}}];
+let DRALL=DR,DRK=Object.fromEntries(DR.map(d=>[d.id,d]));
+const COR0=['#A9CFB4','#235347'];
+function refazDrinks(){const extra=Object.entries(S.drk||{}).filter(([id,d])=>d&&d.n&&!DR.some(x=>x.id===id)).map(([id,d])=>({id,n:String(d.n),d:String(d.d||''),f:'',a:d.a!==false,meu:true,cor:d.a===false?['#BFE3C8','#3E7766']:COR0,r:d.r||{}}));DRALL=DR.concat(extra.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR')));DRK=Object.fromEntries(DRALL.map(d=>[d.id,d]))}
 const FOTOS=[
+{f:'equipe',c:'A equipe da Cheffe dos Drinks ao lado do balcão'},
 {f:'bar',c:'O bar montado, com o letreiro e a luz verde sob o balcão'},
+{f:'balcao-led',c:'O balcão com o logo da Cheffe e a luz verde, preparando os drinks sem álcool'},
+{f:'bartender',c:'Bartender da Cheffe no balcão, com o letreiro @cheffedosdrinks'},
+{f:'noiva',c:'Taça personalizada da noiva, com o recado da Cheffe'},
+{f:'espelho',c:'Espelho de fotos com o @cheffedosdrinks no painel verde'},
 {f:'limao',c:'Limão cortado ao lado do cardápio da festa'},
 {f:'morango',c:'Morango picado para a caipirinha'},
 {f:'maracuja',c:'Polpa de maracujá pronta para servir'},
@@ -505,21 +572,29 @@ const ORIG=['Instagram','WhatsApp','Indicação','Outro'];
 const MARG=1.1;
 const FECH=e=>e.status==='confirmado'||e.status==='realizado';
 const LS='cheffe-gestao-v1';
-const S={ev:[],est:{},rec:{},estEx:false,mode:'carregando'};
+const S={ev:[],est:{},rec:{},drk:{},estEx:false,mode:'carregando'};
 let DB=null,vista='inicio',editEst=0;
-const FE=$('#dlg-ev'),DD=$('#dlg-det'),FDr=$('#dlg-dr'),CP=$('#dlg-cp'),T=$('#toast');
+const FE=$('#dlg-ev'),DD=$('#dlg-det'),FDr=$('#dlg-dr'),ND=$('#dlg-nd'),CP=$('#dlg-cp'),T=$('#toast');
 const preco=id=>num(S.est[id]&&S.est[id].preco);
 const estq=id=>num(S.est[id]&&S.est[id].estoque);
-const receita=id=>S.rec[id]||DRK[id].r;
+const receita=id=>S.rec[id]||(DRK[id]?DRK[id].r:{});
+const ehBalcao=e=>e&&e.servico==='balcao';
+const sAlc=id=>DRK[id]&&DRK[id].a===false;
 
 function calc(e){
- const ds=(e.drinks||[]).filter(id=>DRK[id]);
- const total=ds.length?Math.ceil(num(e.adultos)*num(e.horas)*(num(e.taxa)||1)):0;
- const per={};ds.forEach((id,i)=>{per[id]=Math.floor(total/ds.length)+(i<total%ds.length?1:0)});
- const need={},add=(k,q)=>{if(q>0&&INK[k])need[k]=(need[k]||0)+q};
  const v=Math.min(100,Math.max(0,e.vodka==null||e.vodka===''?60:num(e.vodka)))/100;
+ if(ehBalcao(e))return {total:0,per:{},need:{},v,tA:0,tN:0,semOpcao:false};
+ const ds=(e.drinks||[]).filter(id=>DRK[id]),A=ds.filter(id=>!sAlc(id)),N=ds.filter(sAlc);
+ const h=num(e.horas)*(num(e.taxa)||1);
+ let tA=ds.length?Math.ceil(num(e.adultos)*h):0,tN=Math.ceil(num(e.semAlc)*h),semOpcao=false;
+ if(!N.length&&tN){semOpcao=true;tN=0}
+ const per={},dist=(L,t)=>L.forEach((id,i)=>{per[id]=(per[id]||0)+Math.floor(t/L.length)+(i<t%L.length?1:0)});
+ if(A.length)dist(A,tA);else dist(N,tA);
+ dist(N,tN);
+ const total=tA+tN;
+ const need={},add=(k,q)=>{if(q>0&&INK[k])need[k]=(need[k]||0)+q};
  for(const id of ds)for(const [k,q] of Object.entries(receita(id))){const t=num(q)*per[id];if(k==='dest'){add('vodka',t*v);add('cachaca',t*(1-v))}else add(k,t)}
- return {total,per,need,v};
+ return {total,per,need,v,tA,tN,semOpcao};
 }
 const linhas=need=>INS.filter(i=>need[i.id]>0).map(i=>{const q=need[i.id],un=Math.ceil(q*MARG/i.por-1e-9);return {i,q,un,custo:un*preco(i.id)}});
 const fq=(i,q)=>i.b==='g'?(q>=1000?nf(q/1000,1)+' kg':nf(q)+' g'):i.b==='ml'?(q>=1000?nf(q/1000,1)+' L':nf(q)+' ml'):nf(q,1)+' un';
@@ -534,21 +609,22 @@ function nec(nd,orc){
  const rows=INS.map(i=>{const q=need[i.id]||0,un=q?Math.ceil(q*MARG/i.por-1e-9):0,tem=estq(i.id),falta=Math.max(0,un-tem);return {i,q,un,tem,falta,custo:falta*preco(i.id)}});
  return {evs,rows,custo:rows.reduce((s,r)=>s+r.custo,0)};
 }
-const batida=s=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Copo de batida de vinho"><defs><radialGradient id="bg${s}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#235347"/><stop offset="1" stop-color="#051F20"/></radialGradient><linearGradient id="vn${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C45C7E"/><stop offset="1" stop-color="#6A1E39"/></linearGradient></defs><rect width="400" height="500" fill="url(#bg${s})"/><ellipse cx="200" cy="436" rx="118" ry="13" fill="#000" opacity=".35"/><path d="M127 232 141 418q2 10 14 10h90q12 0 14-10l14-186z" fill="url(#vn${s})"/><ellipse cx="200" cy="232" rx="73" ry="9" fill="#E9A9BD" opacity=".8"/><g fill="#fff" opacity=".28"><rect x="150" y="214" width="36" height="32" rx="6" transform="rotate(-14 168 230)"/><rect x="204" y="218" width="34" height="30" rx="6" transform="rotate(10 221 233)"/></g><path d="M238 96 214 300" stroke="#DAF1DE" stroke-width="9" stroke-linecap="round"/><path d="M120 150 140 420q2 12 15 12h90q13 0 15-12l20-270" fill="rgba(218,241,222,.06)" stroke="rgba(218,241,222,.6)" stroke-width="3" stroke-linejoin="round"/><path d="M137 175 152 405" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/><ellipse cx="200" cy="150" rx="80" ry="8" fill="none" stroke="rgba(218,241,222,.6)" stroke-width="3"/></svg>`;
+const copo=(s,d)=>{const c=d.cor||COR0;s=String(s).replace(/[^\w-]/g,'');return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc('Copo de '+d.n.toLowerCase())}"><defs><radialGradient id="bg${s}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#235347"/><stop offset="1" stop-color="#051F20"/></radialGradient><linearGradient id="vn${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#bg${s})"/><ellipse cx="200" cy="436" rx="118" ry="13" fill="#000" opacity=".35"/><path d="M127 232 141 418q2 10 14 10h90q12 0 14-10l14-186z" fill="url(#vn${s})"/><ellipse cx="200" cy="232" rx="73" ry="9" fill="${c[0]}" opacity=".85"/><g fill="#fff" opacity=".28"><rect x="150" y="214" width="36" height="32" rx="6" transform="rotate(-14 168 230)"/><rect x="204" y="218" width="34" height="30" rx="6" transform="rotate(10 221 233)"/></g><path d="M238 96 214 300" stroke="#DAF1DE" stroke-width="9" stroke-linecap="round"/><path d="M120 150 140 420q2 12 15 12h90q13 0 15-12l20-270" fill="rgba(218,241,222,.06)" stroke="rgba(218,241,222,.6)" stroke-width="3" stroke-linejoin="round"/><path d="M137 175 152 405" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/><ellipse cx="200" cy="150" rx="80" ry="8" fill="none" stroke="rgba(218,241,222,.6)" stroke-width="3"/></svg>`};
 
 const chipSt=s=>`<span class="chip st-${esc(s)}">${esc(ST[s]||s||'Sem status')}</span>`;
+const chipSv=e=>ehBalcao(e)?'<span class="chip st-balcao">Aluguel de balcão</span>':'';
 function chipPg(e){if(!FECH(e))return '';const v=num(e.valor),r=num(e.recebido);if(!v)return '';return r>=v?`<span class="chip pg-ok">${ico('check')}Pago</span>`:`<span class="chip pg-falta">Falta ${brl0(v-r)}</span>`}
 function evRow(e){
  const d=pdate(e.data),c=calc(e),v=num(e.valor);
- const meta=[hfmt(e.hora),e.cidade,num(e.adultos)?nf(e.adultos)+' adultos':'',c.total?'≈ '+nf(c.total)+' drinks':''].filter(Boolean).map(esc).join(' · ');
- return `<li><button class="ev" type="button" data-open="${esc(e.id)}"><span class="dt">${d?`<span>${MES[d.getMonth()].slice(0,3)}</span><b>${d.getDate()}</b><span>${SEM[d.getDay()].slice(0,3)}</span>`:'<b>–</b>'}</span><span><span class="t">${esc(e.tipo||'Evento')} · ${esc(e.cliente||'Sem nome')}</span><span class="s">${meta}</span></span><span class="r"><b class="num">${v?brl0(v):'—'}</b><span class="chips">${chipSt(e.status)}${chipPg(e)}</span></span></button></li>`;
+ const meta=(ehBalcao(e)?[hfmt(e.hora),e.cidade,e.entrega]:[hfmt(e.hora),e.cidade,num(e.adultos)?nf(e.adultos)+' adultos':'',num(e.semAlc)?nf(e.semAlc)+' sem álcool':'',c.total?'≈ '+nf(c.total)+' drinks':'']).filter(Boolean).map(esc).join(' · ');
+ return `<li><button class="ev" type="button" data-open="${esc(e.id)}"><span class="dt">${d?`<span>${MES[d.getMonth()].slice(0,3)}</span><b>${d.getDate()}</b><span>${SEM[d.getDay()].slice(0,3)}</span>`:'<b>–</b>'}</span><span><span class="t">${esc(e.tipo||'Evento')} · ${esc(e.cliente||'Sem nome')}</span><span class="s">${meta}</span></span><span class="r"><b class="num">${v?brl0(v):'—'}</b><span class="chips">${chipSv(e)}${chipSt(e.status)}${chipPg(e)}</span></span></button></li>`;
 }
 
 /* ---------- Início ---------- */
 function proxCard(e){
  const d=pdate(e.data),c=calc(e);
- const meta=[e.cliente,e.cidade,num(e.adultos)?nf(e.adultos)+' adultos':'',c.total?'cerca de '+nf(c.total)+' drinks':''].filter(Boolean).map(esc).join(' · ');
- return `<span class="lbl-n">${e.status==='orcamento'?'Próximo orçamento':'Próximo evento'}</span><p class="prox-d"><b>${d.getDate()} de ${MES[d.getMonth()]}</b><span>${cap(SEM[d.getDay()])}${e.hora?' · '+hfmt(e.hora):''}</span></p><h3>${esc(e.tipo||'Evento')}</h3><p>${meta}</p><div class="row"><button class="btn mint" type="button" data-open="${esc(e.id)}">${ico('lista')}Ver insumos</button><a class="btn ghost-n" href="#agenda">Abrir agenda</a></div>`;
+ const meta=(ehBalcao(e)?[e.cliente,e.cidade,'aluguel de balcão']:[e.cliente,e.cidade,num(e.adultos)?nf(e.adultos)+' adultos':'',num(e.semAlc)?nf(e.semAlc)+' sem álcool':'',c.total?'cerca de '+nf(c.total)+' drinks':'']).filter(Boolean).map(esc).join(' · ');
+ return `<span class="lbl-n">${e.status==='orcamento'?'Próximo orçamento':'Próximo evento'}</span><p class="prox-d"><b>${d.getDate()} de ${MES[d.getMonth()]}</b><span>${cap(SEM[d.getDay()])}${e.hora?' · '+hfmt(e.hora):''}</span></p><h3>${esc(e.tipo||'Evento')}</h3><p>${meta}</p><div class="row"><button class="btn mint" type="button" data-open="${esc(e.id)}">${ico('lista')}${ehBalcao(e)?'Ver detalhes':'Ver insumos'}</button><a class="btn ghost-n" href="#agenda">Abrir agenda</a></div>`;
 }
 function rInicio(){
  const h=hoje(),d0=new Date(),mn=MES[d0.getMonth()],load=S.mode==='carregando';
@@ -592,7 +668,7 @@ function rAgenda(){
  const h=hoje(),load=S.mode==='carregando';let L=S.ev.slice();
  if(AG.q==='prox')L=L.filter(e=>(e.data||'')>=h);else if(AG.q==='ant')L=L.filter(e=>(e.data||'')<h);
  if(AG.st!=='todos')L=L.filter(e=>e.status===AG.st);
- if(AG.busca){const q=norm(AG.busca);L=L.filter(e=>norm([e.cliente,e.tipo,e.cidade,e.local,e.contato,e.obs].join(' ')).includes(q))}
+ if(AG.busca){const q=norm(AG.busca);L=L.filter(e=>norm([e.cliente,e.tipo,e.cidade,e.local,e.contato,e.obs,ehBalcao(e)?'aluguel de balcao':''].join(' ')).includes(q))}
  L.sort(byDate);if(AG.q==='ant')L.reverse();
  const g=new Map();for(const e of L){const k=(e.data||'').slice(0,7)||'sem';if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
  $('#ag-sub').textContent=load?'Carregando…':`${plural(L.length,'evento','eventos')}${AG.q==='prox'?' daqui para frente':AG.q==='ant'?' que já passaram':' no total'}`;
@@ -600,8 +676,10 @@ function rAgenda(){
 }
 
 /* ---------- Cardápio ---------- */
+const CA={f:'todos'};
 function rCardapio(){
- $('#cards').innerHTML=DR.map(d=>{const r=receita(d.id),c=custoRec(r),f=FOTOS.find(x=>x.f===d.f);return `<button class="card${d.f?'':' wide'}" type="button" data-drink="${d.id}"><span class="ph">${d.f?`<img src="fotos/p/${d.f}.jpg" width="480" height="640" alt="${esc(f?f.c:d.n)}" loading="lazy">`:batida('c')}</span><span class="bd"><span class="h">${esc(d.n)}</span><span class="d">${esc(d.d)}</span><span class="dose">${esc(doseTxt(r))}</span><span class="go"><span>${c.ok?`≈ ${brl(c.s)} por dose`:'Ver receita'}</span>${ico('seta')}</span></span></button>`}).join('');
+ const L=DRALL.filter(d=>CA.f==='todos'||(CA.f==='sem')===(d.a===false));
+ $('#cards').innerHTML=L.map(d=>{const r=receita(d.id),c=custoRec(r),f=FOTOS.find(x=>x.f===d.f);return `<button class="card" type="button" data-drink="${esc(d.id)}"><span class="ph">${d.f?`<img src="fotos/p/${d.f}.jpg" width="480" height="640" alt="${esc(f?f.c:d.n)}" loading="lazy">`:copo('c'+d.id,d)}${d.a===false?'<span class="tag">Sem álcool</span>':''}</span><span class="bd"><span class="h">${esc(d.n)}</span><span class="d">${esc(d.d)}</span><span class="dose">${esc(doseTxt(r))}</span><span class="go"><span>${c.ok?`≈ ${brl(c.s)} por dose`:'Ver receita'}</span>${ico('seta')}</span></span></button>`}).join('')+`<button class="card novo" type="button" id="nd-card">${ico('mais')}<span>Novo drink</span></button>`;
 }
 
 /* ---------- Estoque ---------- */
@@ -621,11 +699,12 @@ function rDet(){
  const pv=$('#pg-v')?$('#pg-v').value:'';
  const d=pdate(e.data),c=calc(e),L=linhas(c.need),custo=L.reduce((s,l)=>s+l.custo,0),v=num(e.valor),r=num(e.recebido),falta=Math.max(0,v-r),sep=new Set(e.sep||[]);
  const temDest=Object.keys(c.per).some(id=>'dest' in receita(id)),vp=Math.round(c.v*100);
- const info=[['Cidade',e.cidade],['Local',e.local],['Adultos que bebem',num(e.adultos)?nf(e.adultos):''],['Horas de bar',num(e.horas)?nf(e.horas,1)+' h':''],['Contato',e.contato],['Chegou por',e.origem]].filter(x=>x[1]);
- $('#det-b').innerHTML=`<div><p class="mut">${esc(e.tipo||'Evento')}</p><h2 class="dlg-t" id="det-t">${esc(e.cliente||'Sem nome')}</h2><p class="det-q">${d?`${cap(SEM[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`:'Sem data'}${e.hora?' · '+hfmt(e.hora):''}</p><div class="chips">${chipSt(e.status)}${chipPg(e)}</div></div>`
+ const bc=ehBalcao(e),dv=pdate(e.devolucao);
+ const info=(bc?[['Serviço','Aluguel de balcão'],['Cidade',e.cidade],['Local',e.local],['Entrega',e.entrega],['Devolução',dv?`${dv.getDate()} de ${MES[dv.getMonth()]}`:''],['Contato',e.contato],['Chegou por',e.origem]]:[['Cidade',e.cidade],['Local',e.local],['Adultos que bebem',num(e.adultos)?nf(e.adultos):''],['Pessoas sem álcool',num(e.semAlc)?nf(e.semAlc):''],['Horas de bar',num(e.horas)?nf(e.horas,1)+' h':''],['Contato',e.contato],['Chegou por',e.origem]]).filter(x=>x[1]);
+ $('#det-b').innerHTML=`<div><p class="mut">${esc(e.tipo||'Evento')}</p><h2 class="dlg-t" id="det-t">${esc(e.cliente||'Sem nome')}</h2><p class="det-q">${d?`${cap(SEM[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`:'Sem data'}${e.hora?' · '+hfmt(e.hora):''}</p><div class="chips">${chipSv(e)}${chipSt(e.status)}${chipPg(e)}</div></div>`
  +(info.length?`<dl class="info">${info.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>`:'')
  +`<section class="sub"><h3 class="mini">Pagamento</h3><div class="pg-n"><div><span>Valor fechado</span><b class="num">${brl(v)}</b></div><div><span>Recebido</span><b class="num">${brl(r)}</b></div><div><span>Falta</span><b class="num${falta?' falta':''}">${brl(falta)}</b></div></div>${falta?`<form class="pg-f" id="pg-f"><span class="money">R$<input id="pg-v" type="number" min="0" step="0.01" inputmode="decimal" placeholder="${esc(nf(falta,2))}" aria-label="Valor recebido agora"></span><button class="btn" type="submit">Registrar</button><button class="btn out" type="button" id="pg-tudo">Quitar ${esc(brl0(falta))}</button></form>`:''}<div class="f"><label for="det-st">Status do evento</label><select id="det-st">${Object.entries(ST).map(([k,x])=>`<option value="${k}"${k===e.status?' selected':''}>${x}</option>`).join('')}</select></div></section>`
- +`<section class="sub"><h3 class="mini">Drinks · cerca de ${nf(c.total)}</h3>${c.total?`<p class="mut sm">${nf(e.adultos)} adultos × ${nf(e.horas,1)} h × ${nf(num(e.taxa)||1,2)} drink por pessoa/hora${temDest?` · caipirinhas com ${vp}% vodka e ${100-vp}% pinga`:''}</p><ul class="dl">${Object.entries(c.per).map(([id,n])=>`<li><span>${esc(DRK[id].n)}</span><b class="num">${nf(n)}</b></li>`).join('')}</ul>`:'<p class="mut">Informe adultos, horas e drinks em Editar para o app calcular.</p>'}</section>`
+ +(bc?`<section class="sub"><h3 class="mini">Aluguel de balcão</h3><p class="mut">Só o balcão, sem bartender e sem drinks. Este evento não entra na lista de compras.</p></section>`:`<section class="sub"><h3 class="mini">Drinks · cerca de ${nf(c.total)}</h3>${c.total?`<p class="mut sm">${nf(e.adultos)} adultos${num(e.semAlc)?` e ${nf(e.semAlc)} sem álcool`:''} × ${nf(e.horas,1)} h × ${nf(num(e.taxa)||1,2)} drink por pessoa/hora${temDest?` · caipirinhas com ${vp}% vodka e ${100-vp}% pinga`:''}</p><ul class="dl">${Object.entries(c.per).map(([id,n])=>`<li><span>${esc(DRK[id].n)}${sAlc(id)?' <span class="chip sa">sem álcool</span>':''}</span><b class="num">${nf(n)}</b></li>`).join('')}</ul>`:'<p class="mut">Informe adultos, horas e drinks em Editar para o app calcular.</p>'}${c.semOpcao?'<p class="falta sm">Há pessoas sem álcool, mas nenhum drink sem álcool foi escolhido. Em Editar, marque ao menos um.</p>':''}</section>`)
  +(L.length?`<section class="sub"><h3 class="mini">Lista de insumos</h3><p class="mut sm">Com 10% de margem. Marque o que já foi separado para o evento.</p><ul class="ins">${L.map(l=>{const id=l.i.id;return `<li><input type="checkbox" id="sep-${id}" data-sep="${id}"${sep.has(id)?' checked':''}><label for="sep-${id}"><b>${esc(l.i.n)}</b><span class="mut">usa ${esc(fq(l.i,l.q))}</span></label><span class="num">${esc(fu(l.i,l.un))}</span><span class="num c">${preco(id)?brl(l.custo):'sem preço'}</span></li>`}).join('')}</ul><p class="tot"><span>Custo estimado dos insumos</span><b class="num">${brl(custo)}</b></p>${v?`<p class="tot"><span>Sobra antes de pagar a equipe</span><b class="num">${brl(v-custo)} · ${Math.round((v-custo)/v*100)}%</b></p>`:''}${L.some(l=>!preco(l.i.id))?'<p class="mut sm">Alguns insumos estão sem preço. Defina em Estoque.</p>':''}</section>`:'')
  +(e.obs?`<section class="sub"><h3 class="mini">Observações</h3><p class="obs">${esc(e.obs)}</p></section>`:'');
  if(pv&&$('#pg-v'))$('#pg-v').value=pv;
@@ -633,7 +712,9 @@ function rDet(){
 function abrirDet(id){if(!S.ev.some(x=>x.id===id))return;detId=id;rDet();if(!DD.open)DD.showModal();DD.scrollTop=0}
 function resumo(e){
  const d=pdate(e.data),c=calc(e),L=linhas(c.need),custo=L.reduce((s,l)=>s+l.custo,0);
- const out=[`Cheffe dos Drinks · ${e.tipo||'Evento'}`,`${d?cap(SEM[d.getDay()])+', '+d.toLocaleDateString('pt-BR'):'Sem data'}${e.hora?' às '+hfmt(e.hora):''}${e.cidade?' · '+e.cidade:''}${e.local?' ('+e.local+')':''}`,`Cliente: ${e.cliente||'Sem nome'}`,`${nf(e.adultos)} adultos · ${nf(e.horas,1)} h de bar · cerca de ${nf(c.total)} drinks`];
+ const out=[`Cheffe dos Drinks · ${e.tipo||'Evento'}`,`${d?cap(SEM[d.getDay()])+', '+d.toLocaleDateString('pt-BR'):'Sem data'}${e.hora?' às '+hfmt(e.hora):''}${e.cidade?' · '+e.cidade:''}${e.local?' ('+e.local+')':''}`,`Cliente: ${e.cliente||'Sem nome'}`];
+ if(ehBalcao(e)){const dv=pdate(e.devolucao);out.push(`Aluguel de balcão${e.entrega?' · '+e.entrega:''}${dv?' · devolução em '+dv.toLocaleDateString('pt-BR'):''}`);return out.join('\n')}
+ out.push(`${nf(e.adultos)} adultos${num(e.semAlc)?` e ${nf(e.semAlc)} sem álcool`:''} · ${nf(e.horas,1)} h de bar · cerca de ${nf(c.total)} drinks`);
  if(c.total)out.push('Drinks: '+Object.entries(c.per).map(([id,n])=>`${DRK[id].n} (${nf(n)})`).join(', '));
  if(L.length){out.push('','Insumos (com 10% de margem):',...L.map(l=>`- ${l.i.n}: ${fu(l.i,l.un)}`));if(custo)out.push(`Custo estimado: ${brl(custo)}`)}
  return out.join('\n');
@@ -641,23 +722,25 @@ function resumo(e){
 
 /* ---------- Formulário ---------- */
 let editId=null,editBase=null;
-const CAMPOS=['cliente','tipo','status','data','hora','cidade','local','contato','origem','adultos','horas','taxa','vodka','valor','recebido','obs'];
-function setDrinks(sel){$('#fe-drinks').innerHTML=DR.map(d=>`<button type="button" class="dchip" data-d="${d.id}" aria-pressed="${sel.includes(d.id)}">${esc(d.n)}</button>`).join('')}
-function lerForm(){const g=k=>$('#fe-'+k).value.trim();return {cliente:g('cliente'),tipo:g('tipo'),status:g('status')||'orcamento',data:g('data'),hora:g('hora'),cidade:g('cidade'),local:g('local'),contato:g('contato'),origem:g('origem'),adultos:Math.max(0,Math.round(num(g('adultos')))),horas:Math.max(0,num(g('horas'))),taxa:num(g('taxa'))||1,vodka:Math.round(num(g('vodka'))),drinks:$$('#fe-drinks [aria-pressed="true"]').map(b=>b.dataset.d),valor:Math.max(0,num(g('valor'))),recebido:Math.max(0,num(g('recebido'))),obs:g('obs')}}
+const CAMPOS=['cliente','servico','tipo','status','data','hora','cidade','local','contato','origem','entrega','devolucao','adultos','semAlc','horas','taxa','vodka','valor','recebido','obs'];
+function setDrinks(sel){const g=(t,L)=>L.length?`<div class="dgrp"><span>${t}</span><div class="dchips">${L.map(d=>`<button type="button" class="dchip" data-d="${esc(d.id)}" aria-pressed="${sel.includes(d.id)}">${esc(d.n)}</button>`).join('')}</div></div>`:'';$('#fe-drinks').innerHTML=g('Com álcool',DRALL.filter(d=>d.a!==false))+g('Sem álcool',DRALL.filter(d=>d.a===false))}
+function modoServ(){const b=$('#fe-servico').value==='balcao';$('#fs-bar').hidden=b;$('#fs-balcao').hidden=!b;$('label[for=fe-hora]').textContent=b?'Horário':'Início do bar'}
+function lerForm(){const g=k=>$('#fe-'+k).value.trim();return {cliente:g('cliente'),servico:g('servico')||'bar',entrega:g('entrega'),devolucao:g('devolucao'),semAlc:Math.max(0,Math.round(num(g('semAlc')))),tipo:g('tipo'),status:g('status')||'orcamento',data:g('data'),hora:g('hora'),cidade:g('cidade'),local:g('local'),contato:g('contato'),origem:g('origem'),adultos:Math.max(0,Math.round(num(g('adultos')))),horas:Math.max(0,num(g('horas'))),taxa:num(g('taxa'))||1,vodka:Math.round(num(g('vodka'))),drinks:$$('#fe-drinks [aria-pressed="true"]').map(b=>b.dataset.d),valor:Math.max(0,num(g('valor'))),recebido:Math.max(0,num(g('recebido'))),obs:g('obs')}}
 function prevForm(){
  const n=lerForm(),c=calc(n),custo=linhas(c.need).reduce((s,l)=>s+l.custo,0);
  $('#fe-vo').textContent=`${n.vodka}% vodka e ${100-n.vodka}% pinga`;
- $('#fe-prev').textContent=c.total?`≈ ${nf(c.total)} drinks · insumos ≈ ${brl0(custo)}${n.valor?` · sobra ≈ ${brl0(n.valor-custo)}`:''}`:'Informe adultos, horas e drinks para ver o cálculo.';
+ if(ehBalcao(n)){$('#fe-prev').textContent=n.valor?`Aluguel de balcão · ${brl0(n.valor)}`:'Aluguel de balcão: sem cálculo de drinks.';return}
+ $('#fe-prev').textContent=c.semOpcao?'Marque ao menos um drink sem álcool para as pessoas que não bebem.':c.total?`≈ ${nf(c.total)} drinks · insumos ≈ ${brl0(custo)}${n.valor?` · sobra ≈ ${brl0(n.valor-custo)}`:''}`:'Informe adultos, horas e drinks para ver o cálculo.';
 }
 function abrirForm(ev){
  editId=ev?ev.id:null;editBase=ev?clone(ev):null;
- const v=ev||{tipo:'Aniversário',status:'orcamento',hora:'20:00',cidade:'Caraguatatuba',origem:'Instagram',horas:5,taxa:1,vodka:60,drinks:['limao','maracuja','morango','abacaxi']};
+ const v=Object.assign({servico:'bar',entrega:'A Cheffe entrega e monta',semAlc:0},ev||{tipo:'Aniversário',status:'orcamento',hora:'20:00',cidade:'Caraguatatuba',origem:'Instagram',horas:5,taxa:1,vodka:60,drinks:['limao','maracuja','morango','abacaxi']});
  if(v.tipo&&!TIPOS.includes(v.tipo))$('#fe-tipo').insertAdjacentHTML('beforeend',`<option>${esc(v.tipo)}</option>`);
  if(v.origem&&!ORIG.includes(v.origem))$('#fe-origem').insertAdjacentHTML('beforeend',`<option>${esc(v.origem)}</option>`);
  for(const k of CAMPOS)$('#fe-'+k).value=v[k]??'';
  if(v.vodka==null||v.vodka==='')$('#fe-vodka').value=60;
  if(!num(v.taxa))$('#fe-taxa').value=1;
- setDrinks(v.drinks||[]);
+ setDrinks(v.drinks||[]);modoServ();
  $('#fe-tit').textContent=ev?'Editar evento':'Novo evento';
  $('#fe-err').hidden=true;prevForm();
  if(!FE.open)FE.showModal();FE.scrollTop=0;
@@ -668,10 +751,16 @@ let drId=null;
 function custoDr(){const r={};$$('#dr-rec input').forEach(i=>{r[i.dataset.k]=num(i.value)});const c=custoRec(r);$('#dr-c').textContent=c.ok?`Custo por dose ≈ ${brl(c.s)}${'dest' in r?' (60% vodka e 40% pinga)':''}, com os preços do Estoque.`:'Defina os preços no Estoque para ver o custo por dose.'}
 function fillDrink(id){
  const d=DRK[id],r=receita(id),f=FOTOS.find(x=>x.f===d.f);
- $('#dr-ph').innerHTML=d.f?`<img src="fotos/g/${d.f}.jpg" width="960" height="1280" alt="${esc(f?f.c:d.n)}">`:batida('d');
- $('#dr-t').textContent=d.n;$('#dr-d').textContent=d.d;
+ $('#dr-ph').innerHTML=d.f?`<img src="fotos/g/${d.f}.jpg" width="960" height="1280" alt="${esc(f?f.c:d.n)}">`:copo('d'+d.id,d);
+ $('#dr-del').hidden=!d.meu;$('#dr-pad').hidden=!!d.meu;
+ $('#dr-t').textContent=d.n;$('#dr-d').textContent=(d.a===false?'Sem álcool · ':'')+d.d;
  $('#dr-rec').innerHTML=Object.entries(r).map(([k,q])=>{const nm=k==='dest'?'Vodka ou pinga':INK[k]?INK[k].n:k,u=k==='dest'?'ml':INK[k]?INK[k].b:'';return `<div class="rl"><label for="rq-${esc(k)}">${esc(nm)}</label><span class="qu"><input id="rq-${esc(k)}" data-k="${esc(k)}" type="number" min="0" step="any" inputmode="decimal" value="${esc(String(num(q)))}"><span>${esc(u)}</span></span></div>`}).join('');
  custoDr();
+}
+function abrirND(){
+ $('#nd-nome').value='';$('#nd-desc').value='';$('#nd-tipo').value='sem';$('#nd-err').hidden=true;
+ $('#nd-rec').innerHTML=[['dest','Vodka ou pinga','ml'],...INS.filter(i=>i.id!=='vodka'&&i.id!=='cachaca').map(i=>[i.id,i.n,i.b])].map(([k,nm,u])=>`<div class="rl" data-nd="${k}"${k==='dest'?' hidden':''}><label for="nq-${k}">${esc(nm)}</label><span class="qu"><input id="nq-${k}" data-k="${k}" type="number" min="0" step="any" inputmode="decimal"><span>${esc(u)}</span></span></div>`).join('');
+ if(!ND.open)ND.showModal();ND.scrollTop=0;$('#nd-nome').focus();
 }
 function abrirDrink(id){if(!DRK[id])return;drId=id;fillDrink(id);if(!FDr.open)FDr.showModal();FDr.scrollTop=0}
 
@@ -691,7 +780,7 @@ async function put(path,body){
  }
  q.run=false;
 }
-function persist(){if(S.mode!=='local')return;try{localStorage.setItem(LS,JSON.stringify({ev:S.ev,est:S.est,rec:S.rec,estEx:S.estEx}))}catch(e){toast('Não consegui salvar neste navegador.')}}
+function persist(){if(S.mode!=='local')return;try{localStorage.setItem(LS,JSON.stringify({ev:S.ev,est:S.est,rec:S.rec,drk:S.drk,estEx:S.estEx}))}catch(e){toast('Não consegui salvar neste navegador.')}}
 async function carregarExemplos(){
  try{
   const r=await fetch('exemplos.json',{cache:'no-store'});if(!r.ok)throw new Error(String(r.status));const x=await r.json();
@@ -706,8 +795,8 @@ function salvarEv(n){const i=S.ev.findIndex(x=>x.id===n.id);if(i>=0)S.ev[i]=n;el
 function excluirEv(id){const e=S.ev.find(x=>x.id===id);if(!e)return;const bk=clone(e);S.ev=S.ev.filter(x=>x.id!==id);render();if(S.mode==='local')persist();else if(DB)put('eventos/'+id,null);toast('Evento excluído.',()=>salvarEv(bk))}
 let tEst=0;
 function salvarEst(){S.estEx=false;editEst=Date.now();if(S.mode==='local'){persist();return}clearTimeout(tEst);tEst=setTimeout(()=>{if(DB)put('config/estoque',{itens:clone(S.est)})},500)}
-function salvarRec(){if(S.mode==='local')persist();else if(DB)put('config/receitas',{r:clone(S.rec)});render()}
-function modoLocal(){S.mode='local';try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x){S.ev=Array.isArray(x.ev)?x.ev:[];S.est=x.est||{};S.rec=x.rec||{};S.estEx=!!x.estEx}}catch(e){}render()}
+function salvarRec(){refazDrinks();if(S.mode==='local')persist();else if(DB)put('config/receitas',{r:clone(S.rec),d:clone(S.drk)});render()}
+function modoLocal(){S.mode='local';try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x){S.ev=Array.isArray(x.ev)?x.ev:[];S.est=x.est||{};S.rec=x.rec||{};S.drk=x.drk||{};S.estEx=!!x.estEx}}catch(e){}refazDrinks();render()}
 async function iniciar(){
  let db=null;
  try{db=window.claude&&typeof window.claude.use==='function'?await window.claude.use('db'):null}catch(e){db=null}
@@ -720,7 +809,7 @@ async function iniciar(){
  try{
   db.collection('eventos').onSnapshot(s=>{if(S.mode==='carregando')S.mode='db';S.ev=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));if(!s.metadata.fromCache)ok('ev');render()},erro);
   db.doc('config/estoque').onSnapshot(d=>{if(!d.metadata.fromCache)ok('est');if(d.metadata.hasPendingWrites||Date.now()-editEst<2500)return;const x=d.exists?d.data():{};S.est=clone(x.itens||{});S.estEx=!!x.exemplo;render()},erro);
-  db.doc('config/receitas').onSnapshot(d=>{if(!d.metadata.fromCache)ok('rec');const x=d.exists?d.data():{};S.rec=clone(x.r||{});render()},erro);
+  db.doc('config/receitas').onSnapshot(d=>{if(!d.metadata.fromCache)ok('rec');const x=d.exists?d.data():{};S.rec=clone(x.r||{});S.drk=clone(x.d||{});refazDrinks();render()},erro);
  }catch(e){erro()}
 }
 
@@ -790,6 +879,22 @@ $('#f-ev').addEventListener('submit',ev=>{
  const novo=!editId;FE.close();salvarEv(n);toast(novo?'Evento salvo na agenda.':'Evento atualizado.');
 });
 $('#dr-rec').addEventListener('input',custoDr);
+$$('#v-cardapio [data-ca]').forEach(b=>b.addEventListener('click',()=>{CA.f=b.dataset.ca;$$('#v-cardapio [data-ca]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rCardapio()}));
+$('#nd-abrir').addEventListener('click',abrirND);
+$('#cards').addEventListener('click',e=>{if(e.target.closest('#nd-card'))abrirND()});
+$('#fe-servico').addEventListener('change',()=>{modoServ();prevForm()});
+$('#nd-tipo').addEventListener('change',e=>{$('[data-nd="dest"]').hidden=e.target.value!=='com'});
+$('#f-nd').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const nome=$('#nd-nome').value.trim(),com=$('#nd-tipo').value==='com',r={};
+ $$('#nd-rec input').forEach(i=>{const q=num(i.value);if(q>0&&(com||i.dataset.k!=='dest'))r[i.dataset.k]=q});
+ if(!nome||!Object.keys(r).length){$('#nd-err').hidden=false;return}
+ if(!('copo' in r))r.copo=1;
+ const id='d'+Date.now().toString(36);
+ S.drk=Object.assign({},S.drk,{[id]:{n:nome,d:$('#nd-desc').value.trim(),a:com,r}});
+ ND.close();salvarRec();toast(`${nome} entrou no cardápio${com?'':' sem álcool'}.`);
+});
+$('#dr-del').addEventListener('click',()=>{const d=DRK[drId];if(!d||!d.meu)return;const bk=clone(S.drk[drId]),id=drId;const o=Object.assign({},S.drk);delete o[id];S.drk=o;FDr.close();salvarRec();toast(`${d.n} saiu do cardápio.`,()=>{S.drk=Object.assign({},S.drk,{[id]:bk});salvarRec()})});
 $('#dr-ok').addEventListener('click',()=>{const r={};$$('#dr-rec input').forEach(i=>{r[i.dataset.k]=Math.max(0,num(i.value))});S.rec=Object.assign({},S.rec,{[drId]:r});salvarRec();FDr.close();toast('Receita salva. Os cálculos já usam a receita nova.')});
 $('#dr-pad').addEventListener('click',()=>{const r=Object.assign({},S.rec);delete r[drId];S.rec=r;salvarRec();fillDrink(drId);toast('Receita padrão de volta.')});
 
