@@ -1,0 +1,344 @@
+{
+ "ref": "2026-12-05",
+ "ev": [
+  {
+   "id": "ex01",
+   "exemplo": true,
+   "cliente": "Bruna T.",
+   "tipo": "Aniversário",
+   "status": "realizado",
+   "data": "2026-10-17",
+   "hora": "20:00",
+   "cidade": "Caraguatatuba",
+   "local": "Salão do condomínio",
+   "contato": "",
+   "origem": "Instagram",
+   "adultos": 60,
+   "horas": 5,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "morango"
+   ],
+   "valor": 1800,
+   "recebido": 1800,
+   "obs": "Aniversário de 30 anos.",
+   "criado": 1
+  },
+  {
+   "id": "ex02",
+   "exemplo": true,
+   "cliente": "Diego R.",
+   "tipo": "Aniversário",
+   "status": "realizado",
+   "data": "2026-10-31",
+   "hora": "21:00",
+   "cidade": "Ubatuba",
+   "local": "Casa do cliente",
+   "contato": "",
+   "origem": "WhatsApp",
+   "adultos": 45,
+   "horas": 5,
+   "taxa": 1,
+   "vodka": 70,
+   "drinks": [
+    "limao",
+    "morango",
+    "abacaxi"
+   ],
+   "valor": 1500,
+   "recebido": 1500,
+   "obs": "Festa à fantasia.",
+   "criado": 2
+  },
+  {
+   "id": "ex03",
+   "exemplo": true,
+   "cliente": "Família S.",
+   "tipo": "Festa de 15 anos",
+   "status": "realizado",
+   "data": "2026-11-07",
+   "hora": "20:00",
+   "cidade": "Caraguatatuba",
+   "local": "Salão de festas",
+   "contato": "",
+   "origem": "Indicação",
+   "adultos": 40,
+   "horas": 5,
+   "taxa": 1,
+   "vodka": 50,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "morango",
+    "abacaxi",
+    "batida"
+   ],
+   "valor": 1600,
+   "recebido": 1600,
+   "obs": "Cardápio impresso na mesa do bar. Drinks só para os adultos.",
+   "criado": 3
+  },
+  {
+   "id": "ex04",
+   "exemplo": true,
+   "cliente": "Patrícia L.",
+   "tipo": "Chá revelação",
+   "status": "cancelado",
+   "data": "2026-11-14",
+   "hora": "16:00",
+   "cidade": "São Sebastião",
+   "local": "",
+   "contato": "",
+   "origem": "Instagram",
+   "adultos": 30,
+   "horas": 4,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "morango"
+   ],
+   "valor": 900,
+   "recebido": 0,
+   "obs": "Cliente cancelou e quer remarcar.",
+   "criado": 4
+  },
+  {
+   "id": "ex05",
+   "exemplo": true,
+   "cliente": "Juliana e Rafael",
+   "tipo": "Casamento",
+   "status": "realizado",
+   "data": "2026-11-21",
+   "hora": "17:00",
+   "cidade": "Ubatuba",
+   "local": "Pousada pé na areia",
+   "contato": "",
+   "origem": "Instagram",
+   "adultos": 120,
+   "horas": 6,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "morango",
+    "abacaxi",
+    "batida"
+   ],
+   "valor": 4200,
+   "recebido": 4200,
+   "obs": "",
+   "criado": 5
+  },
+  {
+   "id": "ex06",
+   "exemplo": true,
+   "cliente": "Fernanda C.",
+   "tipo": "Confraternização",
+   "status": "realizado",
+   "data": "2026-11-28",
+   "hora": "19:00",
+   "cidade": "São Sebastião",
+   "local": "Área de lazer da empresa",
+   "contato": "",
+   "origem": "WhatsApp",
+   "adultos": 45,
+   "horas": 4,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "abacaxi"
+   ],
+   "valor": 1350,
+   "recebido": 675,
+   "obs": "Restante combinado para depois do evento.",
+   "criado": 6
+  },
+  {
+   "id": "ex07",
+   "exemplo": true,
+   "cliente": "Marcos A.",
+   "tipo": "Confraternização",
+   "status": "confirmado",
+   "data": "2026-12-12",
+   "hora": "20:00",
+   "cidade": "Caraguatatuba",
+   "local": "Chácara",
+   "contato": "",
+   "origem": "Indicação",
+   "adultos": 80,
+   "horas": 4,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "morango"
+   ],
+   "valor": 2400,
+   "recebido": 1200,
+   "obs": "Fim de ano da equipe.",
+   "criado": 7
+  },
+  {
+   "id": "ex08",
+   "exemplo": true,
+   "cliente": "Larissa e Tiago",
+   "tipo": "Casamento",
+   "status": "confirmado",
+   "data": "2026-12-19",
+   "hora": "16:30",
+   "cidade": "Ilhabela",
+   "local": "Espaço de eventos",
+   "contato": "",
+   "origem": "Instagram",
+   "adultos": 150,
+   "horas": 6,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "morango",
+    "abacaxi",
+    "batida"
+   ],
+   "valor": 5600,
+   "recebido": 2800,
+   "obs": "Travessia de balsa: sair cedo com o bar e o gelo.",
+   "criado": 8
+  },
+  {
+   "id": "ex09",
+   "exemplo": true,
+   "cliente": "Carla M.",
+   "tipo": "Aniversário",
+   "status": "orcamento",
+   "data": "2026-12-26",
+   "hora": "20:00",
+   "cidade": "Ubatuba",
+   "local": "",
+   "contato": "",
+   "origem": "WhatsApp",
+   "adultos": 50,
+   "horas": 5,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "morango",
+    "batida"
+   ],
+   "valor": 1700,
+   "recebido": 0,
+   "obs": "Aniversário de 40 anos. Aguardando resposta.",
+   "criado": 9
+  },
+  {
+   "id": "ex10",
+   "exemplo": true,
+   "cliente": "Rodrigo P.",
+   "tipo": "Réveillon",
+   "status": "confirmado",
+   "data": "2026-12-31",
+   "hora": "21:00",
+   "cidade": "São Sebastião",
+   "local": "Casa de temporada",
+   "contato": "",
+   "origem": "Instagram",
+   "adultos": 70,
+   "horas": 6,
+   "taxa": 1,
+   "vodka": 60,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "morango",
+    "abacaxi"
+   ],
+   "valor": 3200,
+   "recebido": 1600,
+   "obs": "",
+   "criado": 10
+  },
+  {
+   "id": "ex11",
+   "exemplo": true,
+   "cliente": "Família O.",
+   "tipo": "Festa de 15 anos",
+   "status": "orcamento",
+   "data": "2027-01-09",
+   "hora": "20:00",
+   "cidade": "Caraguatatuba",
+   "local": "Salão de festas",
+   "contato": "",
+   "origem": "Indicação",
+   "adultos": 35,
+   "horas": 5,
+   "taxa": 1,
+   "vodka": 50,
+   "drinks": [
+    "limao",
+    "maracuja",
+    "morango",
+    "batida"
+   ],
+   "valor": 1400,
+   "recebido": 0,
+   "obs": "",
+   "criado": 11
+  }
+ ],
+ "est": {
+  "limao": {
+   "preco": 6,
+   "estoque": 0
+  },
+  "maracuja": {
+   "preco": 9,
+   "estoque": 0
+  },
+  "morango": {
+   "preco": 8,
+   "estoque": 0
+  },
+  "abacaxi": {
+   "preco": 8,
+   "estoque": 0
+  },
+  "acucar": {
+   "preco": 4.9,
+   "estoque": 6
+  },
+  "vodka": {
+   "preco": 21.9,
+   "estoque": 8
+  },
+  "cachaca": {
+   "preco": 13.9,
+   "estoque": 6
+  },
+  "vinho": {
+   "preco": 16.9,
+   "estoque": 4
+  },
+  "leite": {
+   "preco": 6.5,
+   "estoque": 6
+  },
+  "gelo": {
+   "preco": 12,
+   "estoque": 0
+  },
+  "copo": {
+   "preco": 14.9,
+   "estoque": 5
+  }
+ }
+}

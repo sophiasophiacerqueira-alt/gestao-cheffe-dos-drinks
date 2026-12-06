@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão Cheffe dos Drinks</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#051F20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE ferramenta de trabalho calma e elegante, como o bar montado à noite
+   IDEA o balcão da Cheffe: noite verde-escura, LED sálvia sob o tampo, cardápio em menta
+   PICTURE a foto do bar dentro de uma cápsula (as pílulas da paleta), com o letreiro @cheffedosdrinks
+   COLOUR noite #051F20/#0B2B26, folha #235347, sálvia #8EB69B, menta #DAF1DE; âmbar só para o que falta
+   TYPE Cormorant Garamond nos títulos (caixa-alta como no Hana Cha) + Jost no texto e nos números
+   LAYOUT faixa noturna no topo (título e próximo evento | foto), faixa menta de números, blocos em 2 colunas; no celular tudo empilhado e abas embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#EEF7F0,#051F20);--sf:light-dark(#FAFDFB,#0B2B26);--band:light-dark(#DAF1DE,#0B2B26);--ink:light-dark(#0B2B26,#E3F3E6);--mut:light-dark(#3D5E54,#9DC3A9);--line:light-dark(#C5DECC,#21493F);--ac:light-dark(#235347,#8EB69B);--on:light-dark(#F2FAF4,#051F20);--soft:light-dark(#E2F0E5,#163832);--c2:light-dark(#8EB69B,#3E7766);--warn:light-dark(#875600,#EDC15A);--warnbg:light-dark(#FBEFD3,#3A3116);--n0:#051F20;--n1:#0B2B26;--n2:#163832;--sage:#8EB69B;--mint:#DAF1DE}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+.mini{font:600 13px/1.3 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--ac);background:var(--ac);color:var(--on);font:500 13px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.out{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.out:hover{border-color:var(--ac)}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:var(--n0)}
+.btn.ghost-n{background:transparent;border-color:rgba(218,241,222,.4);color:var(--mint)}
+.btn.armed{border-color:var(--warn);color:var(--warn)}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;color:inherit}
+.lnk{background:none;border:0;padding:6px 0;color:var(--ac);font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;border:1px solid transparent;font-size:13px;line-height:1.4;white-space:nowrap}
+.chip svg.i{width:14px;height:14px;stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.st-orcamento{border:1px dashed var(--mut);color:var(--mut)}
+.st-confirmado{background:var(--ac);color:var(--on)}
+.st-realizado{background:var(--soft);color:var(--ink)}
+.st-cancelado{border-color:var(--line);color:var(--mut);text-decoration:line-through}
+.pg-ok{color:var(--ac);padding-inline:4px}
+.pg-falta{background:var(--warnbg);color:var(--warn)}
+.falta{color:var(--warn);font-weight:600}
+.vazio{color:var(--mut);padding:12px 0;list-style:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M8.5 12.5h11l-5.5 6.6zM14 19.1v7.4M10.6 26.5h6.8"/><circle cx="11.6" cy="10.2" r="1.3"/><path d="M19.6 15.2h11c0 3.1-2.5 5.4-5.5 5.4s-5.5-2.3-5.5-5.4zM25.1 20.6v5.9M21.7 26.5h6.8"/><circle cx="30.2" cy="13.4" r="2.4"/><path d="M28.5 15.1l3.4-3.4"/></symbol>
+<symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></symbol>
+<symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-taca" viewBox="0 0 24 24"><path d="M6.5 4h11l-.8 5.2a4.8 4.8 0 0 1-9.4 0zM12 14v6M8.5 20h7"/></symbol>
+<symbol id="i-caixa" viewBox="0 0 24 24"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5 12 11l8-3.5M12 11v9"/></symbol>
+<symbol id="i-foto" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></symbol>
+<symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.6-4.6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+<symbol id="i-moeda" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="2.8"/><path d="M5 7v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V7M5 12v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5"/></symbol>
+<symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-papel" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></symbol>
+<symbol id="i-lista" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="1.5"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></symbol>
+<symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M5.5 15.5v-10a1 1 0 0 1 1-1h9"/></symbol>
+<symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M7 7l1 13h8l1-13"/></symbol>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--n0);color:var(--mint);border-bottom:1px solid rgba(142,182,155,.2);padding:0 max(5vw,16px)}
+.top-in{max-width:1240px;margin:auto;min-height:64px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mint)}
+.logo svg.i{width:36px;height:36px;stroke-width:1.6}
+.logo b{display:block;font:600 19px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.logo small{display:block;font-size:13px;color:var(--sage);margin-top:3px}
+.nav{display:flex;gap:2px;margin-inline:auto}
+.nav a{padding:12px 12px 10px;font:500 13px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:rgba(218,241,222,.75);border-bottom:1px solid transparent}
+.nav a:hover{color:var(--mint)}
+.nav a[aria-current=page]{color:var(--mint);border-color:var(--sage)}
+.top-a{display:flex;align-items:center;gap:14px;margin-left:auto}
+.nav+.top-a{margin-left:0}
+.sync{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(218,241,222,.75);white-space:nowrap}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.sync.local::before,.sync.off::before{background:#EDC15A}
+.sync.carregando::before{background:rgba(218,241,222,.4)}
+.t-s{display:none}
+.aviso{margin:0;padding:10px max(5vw,16px);background:var(--warnbg);color:var(--warn);font-size:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--n0);border-top:1px solid rgba(142,182,155,.22)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:7px 2px 9px;color:rgba(218,241,222,.72);text-decoration:none;font-size:13px;line-height:1.2}
+.tabs a span{display:grid;place-items:center;width:52px;height:30px;border-radius:999px}
+.tabs a svg.i{width:22px;height:22px}
+.tabs a[aria-current=page]{color:var(--mint)}
+.tabs a[aria-current=page] span{background:rgba(142,182,155,.24)}
+@media(min-width:960px){.tabs{display:none}}
+@media(max-width:959px){.nav{display:none}body{padding-bottom:72px}}
+@media(max-width:600px){.sync span{display:none}.t-l{display:none}.t-s{display:inline}.top .btn{padding:0 14px}}
+@media(max-width:380px){.logo svg.i{width:30px;height:30px}.logo b{font-size:16px;letter-spacing:.05em}.top .btn .t-s{display:none}.top .btn{padding:0 12px}}
+</style>
+<header class="top">
+ <div class="top-in">
+  <a class="logo" href="#inicio" aria-label="Cheffe dos Drinks, início"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg><span><b>Cheffe dos Drinks</b><small>Drink's que marcam momentos</small></span></a>
+  <nav class="nav" aria-label="Seções"><a href="#inicio" data-nav="inicio">Início</a><a href="#agenda" data-nav="agenda">Agenda</a><a href="#cardapio" data-nav="cardapio">Cardápio</a><a href="#estoque" data-nav="estoque">Estoque</a><a href="#fotos" data-nav="fotos">Fotos</a></nav>
+  <div class="top-a"><span class="sync carregando" id="sync"><span id="sync-t">Conectando…</span></span><button class="btn mint" type="button" data-novo aria-label="Novo evento"><svg class="i" aria-hidden="true"><use href="#i-mais"/></svg><span class="t-l">Novo evento</span><span class="t-s">Novo</span></button></div>
+ </div>
+</header>
+<p class="aviso" id="aviso" role="status" hidden></p>
+
+<main>
+<style>
+.hero{position:relative;overflow:hidden;background:var(--n0);color:var(--mint);padding:clamp(24px,4vw,52px) max(5vw,16px) clamp(30px,4vw,58px)}
+.hero::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--sage),transparent);box-shadow:0 0 30px 8px rgba(142,182,155,.3);animation:led 4s ease-in-out infinite alternate}
+@keyframes led{from{opacity:.5}to{opacity:1}}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,4vw,56px);align-items:center}
+.hoje{font-size:15px;color:var(--sage);margin-bottom:10px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);color:var(--mint)}
+.prox{margin-top:22px;max-width:560px;display:grid;gap:8px;padding:18px 20px;border:1px solid rgba(142,182,155,.3);border-radius:4px;background:rgba(22,56,50,.55)}
+.prox>p{color:rgba(218,241,222,.86)}
+.lbl-n{font-size:13px;color:var(--sage)}
+.prox-d{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.prox-d b{font:600 30px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--mint)}
+.prox-d span{color:rgba(218,241,222,.82)}
+.prox h3{font-size:25px;color:var(--mint)}
+.capsula{margin:0;aspect-ratio:1.74;border-radius:999px;overflow:hidden;border:1px solid rgba(142,182,155,.4);box-shadow:0 0 0 7px rgba(142,182,155,.08)}
+.capsula img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.capsula{order:-1}}
+.kpis{background:var(--band);border-bottom:1px solid var(--line);padding:20px max(5vw,16px)}
+.kpis-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px}
+.kpi{display:flex;align-items:center;gap:14px}
+.kpi svg.i{width:34px;height:34px;color:var(--ac);stroke-width:1.2}
+.kpi span,.kpi small{display:block;font-size:13px;color:var(--mut)}
+.kpi b{display:block;font:500 clamp(22px,2.4vw,28px)/1.2 Jost,sans-serif}
+@media(max-width:760px){.kpis-in{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{align-items:flex-start}.kpi svg.i{width:26px;height:26px;margin-top:2px}}
+.exemplo{max-width:1240px;margin:10px auto 0;padding:0 max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;color:var(--mut)}
+@media(min-width:1340px){.exemplo{padding:0}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.cols{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,48px) clamp(24px,4vw,56px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.blk-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.blk-h a{font-size:14px;color:var(--ac);text-underline-offset:3px}
+.sec-t{font-size:clamp(23px,2.6vw,27px);text-transform:uppercase;letter-spacing:.06em}
+.achado{margin:12px 0 14px}
+.evs{list-style:none;margin:0;padding:0}
+.evs>li{border-bottom:1px solid var(--line)}
+.ev{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 4px;background:none;border:0;text-align:left;cursor:pointer;color:inherit}
+.ev:hover{background:var(--soft)}
+.dt{display:grid;justify-items:center;line-height:1;color:var(--mut);font-size:13px}
+.dt b{font:600 31px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:2px 0}
+.ev .t{display:block;font-weight:500;line-height:1.3}
+.ev .s{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.ev .r{display:grid;justify-items:end;gap:6px}
+.ev .r b{font-weight:500}
+.ev .chips{justify-content:flex-end}
+@media(max-width:560px){.ev{grid-template-columns:46px minmax(0,1fr)}.ev .r{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ev .chips{justify-content:flex-start}}
+.fat{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:38px minmax(0,1fr) max-content;gap:12px;align-items:center}
+.fr .m{font-size:14px;color:var(--mut)}
+.fr.cur .m{color:var(--ink);font-weight:600}
+.trk{display:flex;height:22px;border-radius:999px;overflow:hidden;background:var(--soft)}
+.trk i{display:block;height:100%}
+.c1{background:var(--ac)}
+.c2{background:var(--c2)}
+.c3{background:repeating-linear-gradient(135deg,var(--c2) 0 2px,transparent 2px 7px)}
+.fr .v{font-size:15px;min-width:76px;text-align:right}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:16px;height:10px;border-radius:999px;margin-right:6px;vertical-align:-1px}
+.lst{list-style:none;margin:0;padding:0}
+.lst>li{border-bottom:1px solid var(--line)}
+.lst .it{display:flex;justify-content:space-between;gap:12px;padding:11px 0}
+.lst-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-top:14px;font-size:15px}
+.lr{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 4px;background:none;border:0;text-align:left;cursor:pointer;color:inherit}
+.lr:hover{background:var(--soft)}
+.lr b{display:block;font-weight:500}
+.lr .mut{display:block;font-size:14px}
+</style>
+<section class="view" id="v-inicio">
+ <div class="hero">
+  <div class="hero-in">
+   <div>
+    <p class="hoje" id="hoje"></p>
+    <h1 id="h1">Carregando a agenda…</h1>
+    <div class="prox" id="prox"><p>Buscando os eventos salvos.</p></div>
+   </div>
+   <figure class="capsula"><img src="fotos/g/bar-hero.jpg" width="816" height="441" alt="O bar da Cheffe dos Drinks montado num evento, com o letreiro @cheffedosdrinks e luz verde sob o balcão"></figure>
+  </div>
+ </div>
+ <div class="kpis"><div class="kpis-in" id="kpis"></div></div>
+ <div class="exemplo" id="ex-ev" hidden><span>Os eventos e valores que aparecem agora são exemplos para você testar.</span><button type="button" class="lnk" id="apagar-ex">Apagar exemplos</button></div>
+ <div class="band">
+  <div class="cols">
+   <section><div class="blk-h"><h2 class="sec-t">Na sequência</h2><a href="#agenda">Agenda completa</a></div><ul class="evs" id="seq"></ul></section>
+   <section><div class="blk-h"><h2 class="sec-t">Faturamento</h2><span class="mut sm">por mês do evento</span></div><p class="achado" id="fat-a"></p><div class="fat" id="fat"></div><div class="leg"><span><i class="c1"></i>Recebido</span><span><i class="c2"></i>A receber</span><span><i class="c3"></i>Em orçamento</span></div></section>
+   <section><div class="blk-h"><h2 class="sec-t">Para comprar</h2><span class="mut sm">eventos confirmados dos próximos 14 dias</span></div><div id="comp"></div></section>
+   <section><div class="blk-h"><h2 class="sec-t">A receber</h2><b class="num" id="rec-t"></b></div><ul class="lst" id="rec"></ul></section>
+  </div>
+ </div>
+</section>
+
+<style>
+.vh{max-width:1240px;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px}
+.vh h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase;letter-spacing:.04em}
+.vh p{margin-top:6px;color:var(--mut);max-width:64ch}
+.tb{max-width:1240px;margin:0 auto 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.seg{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--sf)}
+.seg button{min-height:40px;padding:0 15px;border:0;border-radius:999px;background:none;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.fchip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sf);cursor:pointer;font-size:15px}
+.fchip[aria-pressed=true]{border-color:var(--ac);background:var(--soft);font-weight:500}
+.busca{flex:1 1 240px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sf)}
+.busca:focus-within{outline:2px solid var(--sage)}
+.busca input{flex:1;min-height:42px;border:0;background:none;outline:0;font-size:16px}
+.ag-l{max-width:1240px;margin:auto}
+.mes{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:26px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mes h3{font-size:25px}
+.mes span{font-size:14px;color:var(--mut)}
+.vazio-g{display:grid;justify-items:start;gap:14px;padding:30px 0;color:var(--mut)}
+</style>
+<section class="view band" id="v-agenda" hidden>
+ <div class="vh"><div><h2>Agenda</h2><p id="ag-sub"></p></div><button class="btn" type="button" data-novo><svg class="i" aria-hidden="true"><use href="#i-mais"/></svg>Novo evento</button></div>
+ <div class="tb">
+  <div class="seg" role="group" aria-label="Período"><button type="button" data-q="prox" aria-pressed="true">Próximos</button><button type="button" data-q="ant" aria-pressed="false">Anteriores</button><button type="button" data-q="todos" aria-pressed="false">Todos</button></div>
+  <div class="fchips" role="group" aria-label="Status"><button type="button" class="fchip" data-st="todos" aria-pressed="true">Todos</button><button type="button" class="fchip" data-st="orcamento" aria-pressed="false">Orçamento</button><button type="button" class="fchip" data-st="confirmado" aria-pressed="false">Confirmado</button><button type="button" class="fchip" data-st="realizado" aria-pressed="false">Realizado</button><button type="button" class="fchip" data-st="cancelado" aria-pressed="false">Cancelado</button></div>
+  <label class="busca"><svg class="i" aria-hidden="true"><use href="#i-busca"/></svg><span class="sr">Buscar na agenda</span><input id="ag-q" type="search" placeholder="Buscar cliente, cidade ou tipo" autocomplete="off"></label>
+ </div>
+ <div class="ag-l" id="ag-l"></div>
+</section>
+
+<style>
+.cards{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;cursor:pointer;color:inherit;background:var(--sf);border:1px solid var(--line);border-radius:4px}
+.card:hover{border-color:var(--ac)}
+.card .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--n0)}
+.card .ph img,.card .ph svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.03)}
+.card .bd{display:grid;gap:6px;padding:14px 16px 16px;flex:1;align-content:start}
+.card .h{font:600 21px/1.08 "Cormorant Garamond",Georgia,serif;text-transform:uppercase;letter-spacing:.05em}
+.card .d{font-size:14px;color:var(--mut)}
+.card .dose{font-size:14px}
+.card .go{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:var(--ac)}
+@media(max-width:999px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card.wide{grid-column:span 2;flex-direction:row}.card.wide .ph{flex:0 0 42%;aspect-ratio:auto;min-height:230px}}
+@media(max-width:599px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .bd{padding:12px}.card .h{font-size:18px}.card .dose{display:none}}
+.regra{max-width:1240px;margin:22px auto 0;font-size:15px;color:var(--mut)}
+</style>
+<section class="view band" id="v-cardapio" hidden>
+ <div class="vh"><div><h2>Cardápio da casa</h2><p>Os drinks servidos no bar, com a receita por dose que o app usa para calcular os insumos. Toque num drink para ajustar a receita.</p></div></div>
+ <div class="cards" id="cards"></div>
+ <p class="regra">Como o cálculo funciona: adultos que bebem × horas de bar × drinks por pessoa por hora (1 por padrão), divididos por igual entre os drinks escolhidos no evento. Na compra entra 10% de margem.</p>
+</section>
+
+<style>
+.tw{max-width:1240px;margin:0 auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font:500 13px/1.2 Jost,sans-serif;color:var(--mut)}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl .n{text-align:right}
+.tbl .nm b{display:block;font-weight:500}
+.tbl .nm span{font-size:13px;color:var(--mut)}
+.tbl tfoot td{border:0;padding-top:14px;font-weight:500}
+.money{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:15px}
+.money input{width:8ch;min-height:42px;border:0;background:none;outline:0;font-size:16px;text-align:right}
+.money:focus-within,.step:focus-within{outline:2px solid var(--sage)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.step button{width:42px;height:42px;border:0;border-radius:999px;background:none;cursor:pointer;font-size:20px;line-height:1}
+.step button:hover{background:var(--soft)}
+.step input{width:4.5ch;border:0;background:none;outline:0;text-align:center;font-size:16px}
+.ok{display:inline-flex;align-items:center;gap:4px;color:var(--ac)}
+.ok svg.i{width:16px;height:16px}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--ac);margin:0}
+.nota{max-width:1240px;margin:16px auto 0;font-size:14px;color:var(--mut)}
+@media(max-width:720px){.tbl thead{display:none}.tbl tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:0}.tbl td.nm{grid-column:1/-1}.tbl td[data-l]::before{content:attr(data-l);display:block;margin-bottom:3px;font-size:13px;color:var(--mut)}.tbl .n{text-align:left}.tbl tfoot tr{display:flex;justify-content:space-between;gap:12px}.tbl tfoot td{padding:14px 0 0}}
+</style>
+<section class="view band" id="v-estoque" hidden>
+ <div class="vh"><div><h2>Estoque e compras</h2><p id="es-a"></p></div><button class="btn out" type="button" id="es-cp"><svg class="i" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar lista de compras</button></div>
+ <div class="tb"><div class="seg" role="group" aria-label="Período"><button type="button" data-dias="7" aria-pressed="false">7 dias</button><button type="button" data-dias="14" aria-pressed="false">14 dias</button><button type="button" data-dias="30" aria-pressed="true">30 dias</button></div><label class="ck"><input type="checkbox" id="es-orc">Incluir orçamentos</label></div>
+ <div class="tw"><table class="tbl"><thead><tr><th>Insumo</th><th>Preço</th><th>Em estoque</th><th class="n">Precisa</th><th class="n">Comprar</th><th class="n">Custo</th></tr></thead><tbody id="es-b"></tbody><tfoot><tr><td colspan="5">Total a comprar</td><td class="n num" id="es-tot"></td></tr></tfoot></table></div>
+ <p class="nota" id="ex-es" hidden>Preços e quantidades em estoque são exemplos: ajuste com os valores do seu fornecedor e o que tem guardado.</p>
+</section>
+
+<style>
+.palco{position:relative;max-width:1240px;margin:0 auto;background:var(--n0);border-radius:4px;overflow:hidden}
+.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-3px}
+.stage::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;justify-items:center;align-content:center;gap:12px;padding:18px 16px}
+.sl img{height:clamp(320px,62vh,720px);width:auto;max-width:100%;object-fit:contain;border-radius:2px}
+.sl figcaption{color:var(--mint);font-size:15px;text-align:center;max-width:52ch}
+.nb{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid rgba(218,241,222,.4);background:rgba(5,31,32,.7);color:var(--mint);cursor:pointer}
+.nb.p{left:12px}
+.nb.n{right:12px}
+.thumbs{max-width:1240px;margin:0 auto;display:flex;gap:10px;overflow-x:auto;padding:14px 2px 6px}
+.thumbs button{flex:none;width:66px;height:88px;padding:0;overflow:hidden;cursor:pointer;background:var(--n1);border:2px solid transparent;border-radius:4px}
+.thumbs button[aria-current=true]{border-color:var(--ac)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+</style>
+<section class="view band" id="v-fotos" hidden>
+ <div class="vh"><div><h2>Fotos do bar</h2><p>Fotos dos eventos da Cheffe dos Drinks. Deslize ou use as setas.</p></div><span class="mut num" id="ft-n"></span></div>
+ <div class="palco"><div class="stage" id="stage" tabindex="0" aria-label="Fotos do bar"></div><button class="nb p" type="button" id="ft-p" aria-label="Foto anterior"><svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="nb n" type="button" id="ft-n2" aria-label="Próxima foto"><svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+ <div class="thumbs" id="thumbs"></div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--n0);color:rgba(218,241,222,.8);padding:22px max(5vw,16px);font-size:14px}
+.foot-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
+.foot a{color:var(--mint)}
+dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:auto;border:0;border-radius:6px;background:var(--sf);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,31,32,.62)}
+@media(max-width:600px){dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}
+.dh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--sf);border-bottom:1px solid var(--line)}
+.db{display:grid;gap:22px;padding:18px}
+.df{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;padding:12px 18px;background:var(--sf);border-top:1px solid var(--line)}
+.dlg-t{font-size:clamp(28px,4vw,36px)}
+.det-q{margin-top:4px;color:var(--mut)}
+.db .chips{margin-top:10px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px 18px;margin:0}
+.info dt{font-size:13px;color:var(--mut)}
+.info dd{margin:2px 0 0}
+.sub{display:grid;gap:8px}
+.pg-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 6px}
+.pg-n span{display:block;font-size:13px;color:var(--mut)}
+.pg-n b{font-weight:500;font-size:19px}
+.pg-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dl li{display:flex;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:1px dotted var(--line)}
+.ins{list-style:none;margin:0;padding:0}
+.ins li{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ins input{width:20px;height:20px;margin:0;accent-color:var(--ac)}
+.ins label{cursor:pointer}
+.ins label b{display:block;font-weight:500}
+.ins label span{font-size:13px}
+.ins input:checked+label b{text-decoration:line-through;color:var(--mut)}
+.ins .c{color:var(--mut);min-width:78px;text-align:right}
+@media(max-width:480px){.ins li{grid-template-columns:22px minmax(0,1fr) auto}.ins .c{grid-column:3;font-size:13px}}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.obs{white-space:pre-wrap}
+.f label,.lab{display:block;margin-bottom:5px;font-size:14px;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:16px}
+.f textarea{min-height:84px;resize:vertical}
+.f input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fg.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fg .full{grid-column:1/-1}
+@media(max-width:520px){.fg,.fg.tri{grid-template-columns:minmax(0,1fr)}}
+.fs{display:grid;gap:14px;margin:0;padding:16px 0 0;border:0;border-top:1px solid var(--line)}
+.fs legend{padding:0 10px 0 0}
+.dchips{display:flex;flex-wrap:wrap;gap:8px}
+.dchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.dchip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.err{color:light-dark(#A1291F,#F2B8B5);font-size:14px}
+.prev-c{flex:1 1 220px;font-size:14px;color:var(--mut)}
+.dr-ph{height:clamp(200px,34vh,320px);overflow:hidden;background:var(--n0)}
+.dr-ph img,.dr-ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.rec{display:grid;gap:10px}
+.rl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.qu{display:inline-flex;align-items:center;gap:8px}
+.qu input{width:9ch;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:16px;text-align:right}
+.qu span{width:2.2ch;color:var(--mut)}
+.cp-tx{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:15px}
+.toast{position:fixed;inset:auto auto calc(84px + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);margin:0;z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:10px 16px;border:1px solid rgba(142,182,155,.4);border-radius:999px;background:var(--n1);color:var(--mint);font-size:15px}
+.toast[popover]:not(:popover-open){display:none}
+.toast button{background:none;border:0;color:var(--sage);font-weight:600;cursor:pointer;min-height:36px}
+@media(min-width:960px){.toast{bottom:24px}}
+</style>
+<footer class="foot"><div class="foot-in"><span>Cheffe dos Drinks · Drink's que marcam momentos</span><span>Bartenders profissionais · Atendemos todo o Litoral Norte · <a href="https://www.instagram.com/cheffedosdrinks/">@cheffedosdrinks</a></span></div></footer>
+
+<nav class="tabs" aria-label="Seções">
+ <a href="#inicio" data-nav="inicio"><span><svg class="i" aria-hidden="true"><use href="#i-casa"/></svg></span>Início</a>
+ <a href="#agenda" data-nav="agenda"><span><svg class="i" aria-hidden="true"><use href="#i-agenda"/></svg></span>Agenda</a>
+ <a href="#cardapio" data-nav="cardapio"><span><svg class="i" aria-hidden="true"><use href="#i-taca"/></svg></span>Cardápio</a>
+ <a href="#estoque" data-nav="estoque"><span><svg class="i" aria-hidden="true"><use href="#i-caixa"/></svg></span>Estoque</a>
+ <a href="#fotos" data-nav="fotos"><span><svg class="i" aria-hidden="true"><use href="#i-foto"/></svg></span>Fotos</a>
+</nav>
+
+<dialog id="dlg-ev" aria-labelledby="fe-tit">
+ <form id="f-ev" novalidate>
+  <div class="dh"><h2 class="dlg-t" id="fe-tit">Novo evento</h2><button type="button" class="ib" data-close aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+   <div class="fg">
+    <div class="f full"><label for="fe-cliente">Cliente</label><input id="fe-cliente" autocomplete="off"></div>
+    <div class="f"><label for="fe-tipo">Tipo de evento</label><select id="fe-tipo"></select></div>
+    <div class="f"><label for="fe-status">Status</label><select id="fe-status"></select></div>
+    <div class="f"><label for="fe-data">Data</label><input id="fe-data" type="date"></div>
+    <div class="f"><label for="fe-hora">Início do bar</label><input id="fe-hora" type="time"></div>
+    <div class="f"><label for="fe-cidade">Cidade</label><input id="fe-cidade" list="cidades" autocomplete="off"></div>
+    <div class="f"><label for="fe-local">Local</label><input id="fe-local" placeholder="Salão, pousada, casa" autocomplete="off"></div>
+    <div class="f"><label for="fe-contato">Contato</label><input id="fe-contato" placeholder="Telefone ou @" autocomplete="off"></div>
+    <div class="f"><label for="fe-origem">Chegou por</label><select id="fe-origem"></select></div>
+   </div>
+   <fieldset class="fs"><legend class="mini">Bar</legend>
+    <div class="fg tri">
+     <div class="f"><label for="fe-adultos">Adultos que bebem</label><input id="fe-adultos" type="number" min="0" step="1" inputmode="numeric"></div>
+     <div class="f"><label for="fe-horas">Horas de bar</label><input id="fe-horas" type="number" min="0" step="0.5" inputmode="decimal"></div>
+     <div class="f"><label for="fe-taxa">Drinks por pessoa/hora</label><input id="fe-taxa" type="number" min="0" step="0.25" inputmode="decimal"></div>
+    </div>
+    <div><p class="lab" id="fe-dl">Drinks do evento</p><div class="dchips" id="fe-drinks" role="group" aria-labelledby="fe-dl"></div></div>
+    <div class="f"><label for="fe-vodka">Caipirinhas: <output id="fe-vo" for="fe-vodka"></output></label><input id="fe-vodka" type="range" min="0" max="100" step="10"></div>
+   </fieldset>
+   <fieldset class="fs"><legend class="mini">Valores</legend>
+    <div class="fg"><div class="f"><label for="fe-valor">Valor fechado (R$)</label><input id="fe-valor" type="number" min="0" step="0.01" inputmode="decimal"></div><div class="f"><label for="fe-recebido">Já recebido (R$)</label><input id="fe-recebido" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+   </fieldset>
+   <div class="f"><label for="fe-obs">Observações</label><textarea id="fe-obs" rows="3"></textarea></div>
+   <p class="err" id="fe-err" hidden>Preencha o nome do cliente e a data do evento.</p>
+  </div>
+  <div class="df"><p class="prev-c" id="fe-prev"></p><button type="button" class="btn out" data-close>Cancelar</button><button class="btn" type="submit">Salvar evento</button></div>
+ </form>
+</dialog>
+<datalist id="cidades"></datalist>
+
+<dialog id="dlg-det" aria-labelledby="det-t">
+ <div class="dh"><span class="mini">Evento</span><button type="button" class="ib" data-close aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="db" id="det-b"></div>
+ <div class="df"><button type="button" class="btn out" id="det-del"><svg class="i" aria-hidden="true"><use href="#i-lixo"/></svg><span>Excluir</span></button><button type="button" class="btn out" id="det-cp"><svg class="i" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar resumo</button><button type="button" class="btn" id="det-ed"><svg class="i" aria-hidden="true"><use href="#i-editar"/></svg>Editar</button></div>
+</dialog>
+
+<dialog id="dlg-dr" aria-labelledby="dr-t">
+ <div class="dh"><span class="mini">Receita por dose</span><button type="button" class="ib" data-close aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="dr-ph" id="dr-ph"></div>
+ <div class="db"><div><h2 class="dlg-t" id="dr-t"></h2><p class="mut" id="dr-d"></p></div><div class="rec" id="dr-rec"></div><p class="mut sm" id="dr-c"></p></div>
+ <div class="df"><button type="button" class="btn out" id="dr-pad">Restaurar padrão</button><button type="button" class="btn" id="dr-ok">Salvar receita</button></div>
+</dialog>
+
+<dialog id="dlg-cp" aria-labelledby="cp-t">
+ <div class="dh"><h2 class="dlg-t" id="cp-t">Copie o texto</h2><button type="button" class="ib" data-close aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="db"><p class="mut">Não deu para copiar sozinho. O texto já está selecionado: é só copiar.</p><textarea class="cp-tx" id="cp-tx" rows="12"></textarea></div>
+</dialog>
+
+<div class="toast" id="toast" popover="manual" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-u" hidden>Desfazer</button></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(n)?n:0};
+const BR=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl=v=>BR.format(num(v));
+const brl0=v=>BR.format(Math.round(num(v))).replace(/,00$/,'');
+const nf=(v,d=0)=>num(v).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pdate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const hoje=()=>dkey(new Date());
+const somaDias=n=>{const d=new Date();d.setDate(d.getDate()+n);return dkey(d)};
+const dias=s=>Math.round((pdate(s)-pdate(hoje()))/864e5);
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const hfmt=h=>{const m=/^(\d{1,2}):(\d{2})/.exec(h||'');return m?`${+m[1]}h${m[2]==='00'?'':m[2]}`:''};
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+const byDate=(a,b)=>((a.data||'')+(a.hora||'')).localeCompare((b.data||'')+(b.hora||''));
+const ico=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const plural=(n,s,p)=>`${nf(n)} ${n===1?s:p}`;
+
+/* insumos: unidade da receita (b), unidade de compra (c) e quanto rende cada compra (por) */
+const INS=[
+{id:'limao',n:'Limão taiti',s:'limão',b:'un',c:['kg','kg'],cd:'kg, cerca de 10 limões',por:10},
+{id:'maracuja',n:'Maracujá',s:'maracujá',b:'un',c:['kg','kg'],cd:'kg, cerca de 5 frutas',por:5},
+{id:'morango',n:'Morango',s:'morango',b:'g',c:['bandeja 250 g','bandejas 250 g'],por:250},
+{id:'abacaxi',n:'Abacaxi',s:'abacaxi',b:'g',c:['abacaxi','abacaxis'],cd:'unidade, cerca de 900 g de fruta limpa',por:900},
+{id:'acucar',n:'Açúcar refinado',s:'açúcar',b:'g',c:['pacote 1 kg','pacotes 1 kg'],por:1000},
+{id:'vodka',n:'Vodka',s:'vodka',b:'ml',c:['garrafa 900 ml','garrafas 900 ml'],por:900},
+{id:'cachaca',n:'Pinga (cachaça)',s:'pinga',b:'ml',c:['garrafa 965 ml','garrafas 965 ml'],por:965},
+{id:'vinho',n:'Vinho tinto suave',s:'vinho',b:'ml',c:['garrafa 750 ml','garrafas 750 ml'],por:750},
+{id:'leite',n:'Leite condensado',s:'leite condensado',b:'g',c:['caixa 395 g','caixas 395 g'],por:395},
+{id:'gelo',n:'Gelo',s:'gelo',b:'g',c:['saco 5 kg','sacos 5 kg'],por:5000},
+{id:'copo',n:'Copo descartável 300 ml',s:'copo',b:'un',c:['pacote 100 un','pacotes 100 un'],por:100}];
+const INK=Object.fromEntries(INS.map(i=>[i.id,i]));
+/* receita padrão por dose; "dest" é vodka ou pinga, dividido pela proporção do evento */
+const DR=[
+{id:'limao',n:'Caipirinha de limão',d:'Limão picado, açúcar, gelo e vodka ou pinga',f:'limao',r:{limao:1,acucar:25,dest:50,gelo:200,copo:1}},
+{id:'maracuja',n:'Caipirinha de maracujá',d:'Maracujá, açúcar, gelo e vodka ou pinga',f:'maracuja',r:{maracuja:.5,acucar:25,dest:50,gelo:200,copo:1}},
+{id:'morango',n:'Caipirinha de morango',d:'Morango picado, açúcar, gelo e vodka ou pinga',f:'morango',r:{morango:100,acucar:25,dest:50,gelo:200,copo:1}},
+{id:'abacaxi',n:'Caipirinha de abacaxi',d:'Abacaxi picado, açúcar, gelo e vodka ou pinga',f:'abacaxi',r:{abacaxi:100,acucar:20,dest:50,gelo:200,copo:1}},
+{id:'batida',n:'Batida de vinho',d:'Vinho com leite condensado, batido com gelo',f:'',r:{vinho:100,leite:50,gelo:200,copo:1}}];
+const DRK=Object.fromEntries(DR.map(d=>[d.id,d]));
+const FOTOS=[
+{f:'bar',c:'O bar montado, com o letreiro e a luz verde sob o balcão'},
+{f:'limao',c:'Limão cortado ao lado do cardápio da festa'},
+{f:'morango',c:'Morango picado para a caipirinha'},
+{f:'maracuja',c:'Polpa de maracujá pronta para servir'},
+{f:'abacaxi',c:'Abacaxi em cubos, com a vodka e a pinga ao fundo'},
+{f:'morango-cardapio',c:'Estação de morango e maracujá com o cardápio'},
+{f:'abacaxi-2',c:'Abacaxi picado e as garrafas da noite'}];
+const ST={orcamento:'Orçamento',confirmado:'Confirmado',realizado:'Realizado',cancelado:'Cancelado'};
+const TIPOS=['Casamento','Aniversário','Festa de 15 anos','Confraternização','Evento corporativo','Réveillon','Chá revelação','Formatura','Outro'];
+const CIDADES=['Caraguatatuba','Ubatuba','São Sebastião','Ilhabela'];
+const ORIG=['Instagram','WhatsApp','Indicação','Outro'];
+const MARG=1.1;
+const FECH=e=>e.status==='confirmado'||e.status==='realizado';
+const LS='cheffe-gestao-v1';
+const S={ev:[],est:{},rec:{},estEx:false,mode:'carregando'};
+let DB=null,vista='inicio',editEst=0;
+const FE=$('#dlg-ev'),DD=$('#dlg-det'),FDr=$('#dlg-dr'),CP=$('#dlg-cp'),T=$('#toast');
+const preco=id=>num(S.est[id]&&S.est[id].preco);
+const estq=id=>num(S.est[id]&&S.est[id].estoque);
+const receita=id=>S.rec[id]||DRK[id].r;
+
+function calc(e){
+ const ds=(e.drinks||[]).filter(id=>DRK[id]);
+ const total=ds.length?Math.ceil(num(e.adultos)*num(e.horas)*(num(e.taxa)||1)):0;
+ const per={};ds.forEach((id,i)=>{per[id]=Math.floor(total/ds.length)+(i<total%ds.length?1:0)});
+ const need={},add=(k,q)=>{if(q>0&&INK[k])need[k]=(need[k]||0)+q};
+ const v=Math.min(100,Math.max(0,e.vodka==null||e.vodka===''?60:num(e.vodka)))/100;
+ for(const id of ds)for(const [k,q] of Object.entries(receita(id))){const t=num(q)*per[id];if(k==='dest'){add('vodka',t*v);add('cachaca',t*(1-v))}else add(k,t)}
+ return {total,per,need,v};
+}
+const linhas=need=>INS.filter(i=>need[i.id]>0).map(i=>{const q=need[i.id],un=Math.ceil(q*MARG/i.por-1e-9);return {i,q,un,custo:un*preco(i.id)}});
+const fq=(i,q)=>i.b==='g'?(q>=1000?nf(q/1000,1)+' kg':nf(q)+' g'):i.b==='ml'?(q>=1000?nf(q/1000,1)+' L':nf(q)+' ml'):nf(q,1)+' un';
+const fu=(i,n)=>`${nf(n)} ${n===1?i.c[0]:i.c[1]}`;
+function custoRec(r){let s=0,ok=true;for(const [k,q] of Object.entries(r)){if(k==='dest'){const a=preco('vodka'),b=preco('cachaca');if(!a||!b)ok=false;s+=num(q)*(.6*a/INK.vodka.por+.4*b/INK.cachaca.por)}else if(INK[k]){if(!preco(k))ok=false;s+=num(q)*preco(k)/INK[k].por}}return {s,ok}}
+const doseTxt=r=>Object.entries(r).map(([k,q])=>k==='dest'?`${nf(q,1)} ml de vodka ou pinga`:INK[k]?(INK[k].b==='un'?`${nf(q,1)} ${INK[k].s}`:`${nf(q,1)} ${INK[k].b} de ${INK[k].s}`):'').filter(Boolean).join(' · ');
+function porMes(){const m={};for(const e of S.ev){if(!e.data)continue;const k=e.data.slice(0,7),o=m[k]||(m[k]={rec:0,pen:0,orc:0,n:0,conv:0});if(FECH(e)){const v=num(e.valor),r=Math.min(num(e.recebido),v);o.rec+=r;o.pen+=v-r;o.n++;o.conv+=num(e.adultos)}else if(e.status==='orcamento')o.orc+=num(e.valor)}return m}
+function nec(nd,orc){
+ const h=hoje(),fim=somaDias(nd);
+ const evs=S.ev.filter(e=>e.data&&e.data>=h&&e.data<=fim&&(e.status==='confirmado'||(orc&&e.status==='orcamento')));
+ const need={};for(const e of evs)for(const [k,q] of Object.entries(calc(e).need))need[k]=(need[k]||0)+q;
+ const rows=INS.map(i=>{const q=need[i.id]||0,un=q?Math.ceil(q*MARG/i.por-1e-9):0,tem=estq(i.id),falta=Math.max(0,un-tem);return {i,q,un,tem,falta,custo:falta*preco(i.id)}});
+ return {evs,rows,custo:rows.reduce((s,r)=>s+r.custo,0)};
+}
+const batida=s=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Copo de batida de vinho"><defs><radialGradient id="bg${s}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#235347"/><stop offset="1" stop-color="#051F20"/></radialGradient><linearGradient id="vn${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C45C7E"/><stop offset="1" stop-color="#6A1E39"/></linearGradient></defs><rect width="400" height="500" fill="url(#bg${s})"/><ellipse cx="200" cy="436" rx="118" ry="13" fill="#000" opacity=".35"/><path d="M127 232 141 418q2 10 14 10h90q12 0 14-10l14-186z" fill="url(#vn${s})"/><ellipse cx="200" cy="232" rx="73" ry="9" fill="#E9A9BD" opacity=".8"/><g fill="#fff" opacity=".28"><rect x="150" y="214" width="36" height="32" rx="6" transform="rotate(-14 168 230)"/><rect x="204" y="218" width="34" height="30" rx="6" transform="rotate(10 221 233)"/></g><path d="M238 96 214 300" stroke="#DAF1DE" stroke-width="9" stroke-linecap="round"/><path d="M120 150 140 420q2 12 15 12h90q13 0 15-12l20-270" fill="rgba(218,241,222,.06)" stroke="rgba(218,241,222,.6)" stroke-width="3" stroke-linejoin="round"/><path d="M137 175 152 405" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/><ellipse cx="200" cy="150" rx="80" ry="8" fill="none" stroke="rgba(218,241,222,.6)" stroke-width="3"/></svg>`;
+
+const chipSt=s=>`<span class="chip st-${esc(s)}">${esc(ST[s]||s||'Sem status')}</span>`;
+function chipPg(e){if(!FECH(e))return '';const v=num(e.valor),r=num(e.recebido);if(!v)return '';return r>=v?`<span class="chip pg-ok">${ico('check')}Pago</span>`:`<span class="chip pg-falta">Falta ${brl0(v-r)}</span>`}
+function evRow(e){
+ const d=pdate(e.data),c=calc(e),v=num(e.valor);
+ const meta=[hfmt(e.hora),e.cidade,num(e.adultos)?nf(e.adultos)+' adultos':'',c.total?'≈ '+nf(c.total)+' drinks':''].filter(Boolean).map(esc).join(' · ');
+ return `<li><button class="ev" type="button" data-open="${esc(e.id)}"><span class="dt">${d?`<span>${MES[d.getMonth()].slice(0,3)}</span><b>${d.getDate()}</b><span>${SEM[d.getDay()].slice(0,3)}</span>`:'<b>–</b>'}</span><span><span class="t">${esc(e.tipo||'Evento')} · ${esc(e.cliente||'Sem nome')}</span><span class="s">${meta}</span></span><span class="r"><b class="num">${v?brl0(v):'—'}</b><span class="chips">${chipSt(e.status)}${chipPg(e)}</span></span></button></li>`;
+}
+
+/* ---------- Início ---------- */
+function proxCard(e){
+ const d=pdate(e.data),c=calc(e);
+ const meta=[e.cliente,e.cidade,num(e.adultos)?nf(e.adultos)+' adultos':'',c.total?'cerca de '+nf(c.total)+' drinks':''].filter(Boolean).map(esc).join(' · ');
+ return `<span class="lbl-n">${e.status==='orcamento'?'Próximo orçamento':'Próximo evento'}</span><p class="prox-d"><b>${d.getDate()} de ${MES[d.getMonth()]}</b><span>${cap(SEM[d.getDay()])}${e.hora?' · '+hfmt(e.hora):''}</span></p><h3>${esc(e.tipo||'Evento')}</h3><p>${meta}</p><div class="row"><button class="btn mint" type="button" data-open="${esc(e.id)}">${ico('lista')}Ver insumos</button><a class="btn ghost-n" href="#agenda">Abrir agenda</a></div>`;
+}
+function rInicio(){
+ const h=hoje(),d0=new Date(),mn=MES[d0.getMonth()],load=S.mode==='carregando';
+ $('#hoje').textContent=cap(`${SEM[d0.getDay()]}, ${d0.getDate()} de ${mn}`);
+ const fut=S.ev.filter(e=>(e.data||'')>=h&&(e.status==='confirmado'||e.status==='orcamento')).sort(byDate);
+ const px=fut.find(e=>e.status==='confirmado')||fut[0];
+ let t;
+ if(load)t='Carregando a agenda…';
+ else if(!S.ev.length)t='Comece cadastrando o primeiro evento';
+ else if(!px)t='Nenhum evento marcado por enquanto';
+ else{const n=dias(px.data);t=n===0?'Hoje tem bar montado':n===1?'O próximo evento é amanhã':`O próximo evento é em ${n} dias`}
+ $('#h1').textContent=t;
+ $('#prox').innerHTML=px?proxCard(px):load?'<p>Buscando os eventos salvos.</p>':`<p>Cadastre o evento com data, convidados e drinks: o app calcula os insumos e acompanha o pagamento.</p><div class="row"><button class="btn mint" type="button" data-novo>${ico('mais')}Novo evento</button>${S.mode==='local'&&!S.ev.length?'<button class="btn ghost-n" type="button" id="carregar-ex">Carregar exemplos</button>':''}</div>`;
+ const PM=porMes(),mk=h.slice(0,7),m=PM[mk]||{rec:0,pen:0,orc:0,n:0,conv:0};
+ const rcb=S.ev.filter(e=>FECH(e)&&num(e.valor)>num(e.recebido)).sort(byDate);
+ const tRec=rcb.reduce((s,e)=>s+num(e.valor)-num(e.recebido),0);
+ const orc=S.ev.filter(e=>e.status==='orcamento'&&(e.data||'')>=h),tOrc=orc.reduce((s,e)=>s+num(e.valor),0);
+ $('#kpis').innerHTML=[
+  ['agenda',`Eventos em ${mn}`,nf(m.n),m.conv?`${nf(m.conv)} adultos no bar`:'nenhum confirmado'],
+  ['moeda',`Fechado em ${mn}`,brl0(m.rec+m.pen),m.rec?`${brl0(m.rec)} já recebidos`:'nada recebido ainda'],
+  ['relogio','A receber',brl0(tRec),rcb.length?`de ${plural(rcb.length,'evento','eventos')}`:'tudo em dia'],
+  ['papel','Orçamentos abertos',nf(orc.length),tOrc?`${brl0(tOrc)} em negociação`:'nenhum no momento']
+ ].map(([i,l,v,s])=>`<div class="kpi">${ico(i)}<div><span>${esc(l)}</span><b class="num">${esc(v)}</b><small>${esc(s)}</small></div></div>`).join('');
+ $('#ex-ev').hidden=!S.ev.some(e=>e.exemplo);
+ const seq=fut.filter(e=>e!==px).slice(0,5);
+ $('#seq').innerHTML=seq.length?seq.map(evRow).join(''):`<li class="vazio">${load?'Carregando…':'Nenhum outro evento marcado.'}</li>`;
+ const rows=[];for(let k=-3;k<=2;k++){const dt=new Date(d0.getFullYear(),d0.getMonth()+k,1),key=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}`;rows.push(Object.assign({key,mi:dt.getMonth(),y:dt.getFullYear(),rec:0,pen:0,orc:0},PM[key]||{}))}
+ const mx=Math.max(1,...rows.map(r=>r.rec+r.pen+r.orc)),w=x=>(x/mx*100).toFixed(2)+'%';
+ $('#fat').innerHTML=rows.map(r=>`<div class="fr${r.key===mk?' cur':''}"><span class="m" title="${MES[r.mi]} de ${r.y}">${MES[r.mi].slice(0,3)}</span><div class="trk" role="img" aria-label="${esc(`${MES[r.mi]} de ${r.y}: ${brl0(r.rec)} recebidos, ${brl0(r.pen)} a receber, ${brl0(r.orc)} em orçamento`)}"><i class="c1" style="width:${w(r.rec)}"></i><i class="c2" style="width:${w(r.pen)}"></i><i class="c3" style="width:${w(r.orc)}"></i></div><b class="v num">${brl0(r.rec+r.pen)}</b></div>`).join('');
+ const fe=m.rec+m.pen,mxF=Math.max(...rows.map(r=>r.rec+r.pen));
+ $('#fat-a').textContent=load?'':fe?`${cap(mn)} soma ${brl0(fe)} fechados${fe>=mxF?', o maior valor do período':''}${m.pen?`, com ${brl0(m.pen)} ainda a receber`:''}.`:`Nada fechado em ${mn} ainda.`;
+ const nc=nec(14,false),fal=nc.rows.filter(r=>r.falta);
+ $('#comp').innerHTML=load?'<p class="vazio">Carregando…</p>':!nc.evs.length?'<p class="vazio">Nenhum evento confirmado nos próximos 14 dias.</p>':!fal.length?`<p class="vazio">O estoque cobre ${plural(nc.evs.length,'o evento','os eventos')} dos próximos 14 dias.</p>`:`<ul class="lst">${fal.slice(0,6).map(r=>`<li class="it"><span>${esc(r.i.n)}</span><b class="num">${esc(fu(r.i,r.falta))}</b></li>`).join('')}</ul><div class="lst-f"><span>${fal.length>6?`e mais ${plural(fal.length-6,'item','itens')} · `:''}cerca de <b class="num">${brl0(nc.custo)}</b> para ${plural(nc.evs.length,'evento','eventos')}</span><a class="btn out" href="#estoque">Ver estoque</a></div>`;
+ $('#rec-t').textContent=tRec?brl0(tRec):'';
+ $('#rec').innerHTML=rcb.length?rcb.slice(0,6).map(e=>{const d=pdate(e.data);return `<li><button class="lr" type="button" data-open="${esc(e.id)}"><span><b>${esc(e.cliente||'Sem nome')}</b><span class="mut">${esc(e.tipo||'Evento')}${d?` · ${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`:''}</span></span><span class="falta num">falta ${brl0(num(e.valor)-num(e.recebido))}</span></button></li>`}).join(''):`<li class="vazio">${load?'Carregando…':'Nenhum pagamento pendente.'}</li>`;
+}
+
+/* ---------- Agenda ---------- */
+const AG={q:'prox',st:'todos',busca:''};
+function rAgenda(){
+ const h=hoje(),load=S.mode==='carregando';let L=S.ev.slice();
+ if(AG.q==='prox')L=L.filter(e=>(e.data||'')>=h);else if(AG.q==='ant')L=L.filter(e=>(e.data||'')<h);
+ if(AG.st!=='todos')L=L.filter(e=>e.status===AG.st);
+ if(AG.busca){const q=norm(AG.busca);L=L.filter(e=>norm([e.cliente,e.tipo,e.cidade,e.local,e.contato,e.obs].join(' ')).includes(q))}
+ L.sort(byDate);if(AG.q==='ant')L.reverse();
+ const g=new Map();for(const e of L){const k=(e.data||'').slice(0,7)||'sem';if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
+ $('#ag-sub').textContent=load?'Carregando…':`${plural(L.length,'evento','eventos')}${AG.q==='prox'?' daqui para frente':AG.q==='ant'?' que já passaram':' no total'}`;
+ $('#ag-l').innerHTML=L.length?[...g].map(([k,es])=>{const [y,m]=k.split('-').map(Number),tot=es.filter(FECH).reduce((s,e)=>s+num(e.valor),0);return `<div class="mes"><h3>${k==='sem'?'Sem data':`${cap(MES[m-1])} de ${y}`}</h3><span>${plural(es.length,'evento','eventos')}${tot?' · '+brl0(tot)+' fechados':''}</span></div><ul class="evs">${es.map(evRow).join('')}</ul>`}).join(''):`<div class="vazio-g"><p>${load?'Carregando a agenda…':AG.busca||AG.st!=='todos'?'Nenhum evento com esses filtros.':'Nenhum evento por aqui ainda.'}</p>${load?'':`<button class="btn" type="button" data-novo>${ico('mais')}Novo evento</button>`}</div>`;
+}
+
+/* ---------- Cardápio ---------- */
+function rCardapio(){
+ $('#cards').innerHTML=DR.map(d=>{const r=receita(d.id),c=custoRec(r),f=FOTOS.find(x=>x.f===d.f);return `<button class="card${d.f?'':' wide'}" type="button" data-drink="${d.id}"><span class="ph">${d.f?`<img src="fotos/p/${d.f}.jpg" width="480" height="640" alt="${esc(f?f.c:d.n)}" loading="lazy">`:batida('c')}</span><span class="bd"><span class="h">${esc(d.n)}</span><span class="d">${esc(d.d)}</span><span class="dose">${esc(doseTxt(r))}</span><span class="go"><span>${c.ok?`≈ ${brl(c.s)} por dose`:'Ver receita'}</span>${ico('seta')}</span></span></button>`}).join('');
+}
+
+/* ---------- Estoque ---------- */
+const ES={dias:30,orc:false};
+function rEstoque(){
+ const {evs,rows,custo}=nec(ES.dias,ES.orc),nfal=rows.filter(r=>r.falta).length;
+ $('#es-a').textContent=S.mode==='carregando'?'Carregando…':evs.length?`${plural(evs.length,'evento','eventos')} nos próximos ${ES.dias} dias. ${nfal?`Falta comprar ${plural(nfal,'item','itens')}, cerca de ${brl0(custo)}.`:'O estoque cobre tudo.'}`:`Nenhum evento ${ES.orc?'':'confirmado '}nos próximos ${ES.dias} dias.`;
+ $('#es-b').innerHTML=rows.map(r=>{const i=r.i,p=preco(i.id);return `<tr><td class="nm"><b>${esc(i.n)}</b><span>Compra: ${esc(i.cd||i.c[0])}</span></td><td data-l="Preço"><span class="money">R$<input id="pr-${i.id}" data-id="${i.id}" data-f="preco" type="number" min="0" step="0.01" inputmode="decimal" value="${p?String(p):''}" placeholder="0,00" aria-label="Preço de ${esc(i.n)}"></span></td><td data-l="Em estoque"><span class="step"><button type="button" data-step="-1" data-id="${i.id}" aria-label="Tirar um de ${esc(i.n)}">−</button><input id="st-${i.id}" data-id="${i.id}" data-f="estoque" type="number" min="0" step="1" inputmode="numeric" value="${String(r.tem)}" aria-label="Estoque de ${esc(i.n)}"><button type="button" data-step="1" data-id="${i.id}" aria-label="Pôr um de ${esc(i.n)}">+</button></span></td><td class="n num" data-l="Precisa">${r.un?esc(fu(i,r.un)):'—'}</td><td class="n num" data-l="Comprar">${r.falta?`<b class="falta">${esc(fu(i,r.falta))}</b>`:r.un?`<span class="ok">${ico('check')}tem</span>`:'—'}</td><td class="n num" data-l="Custo">${r.custo?brl(r.custo):'—'}</td></tr>`}).join('');
+ $('#es-tot').textContent=brl(custo);
+ $('#ex-es').hidden=!S.estEx;
+}
+
+/* ---------- Detalhe do evento ---------- */
+let detId=null;
+function rDet(){
+ const e=S.ev.find(x=>x.id===detId);if(!e){if(DD.open)DD.close();return}
+ const pv=$('#pg-v')?$('#pg-v').value:'';
+ const d=pdate(e.data),c=calc(e),L=linhas(c.need),custo=L.reduce((s,l)=>s+l.custo,0),v=num(e.valor),r=num(e.recebido),falta=Math.max(0,v-r),sep=new Set(e.sep||[]);
+ const temDest=Object.keys(c.per).some(id=>'dest' in receita(id)),vp=Math.round(c.v*100);
+ const info=[['Cidade',e.cidade],['Local',e.local],['Adultos que bebem',num(e.adultos)?nf(e.adultos):''],['Horas de bar',num(e.horas)?nf(e.horas,1)+' h':''],['Contato',e.contato],['Chegou por',e.origem]].filter(x=>x[1]);
+ $('#det-b').innerHTML=`<div><p class="mut">${esc(e.tipo||'Evento')}</p><h2 class="dlg-t" id="det-t">${esc(e.cliente||'Sem nome')}</h2><p class="det-q">${d?`${cap(SEM[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`:'Sem data'}${e.hora?' · '+hfmt(e.hora):''}</p><div class="chips">${chipSt(e.status)}${chipPg(e)}</div></div>`
+ +(info.length?`<dl class="info">${info.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>`:'')
+ +`<section class="sub"><h3 class="mini">Pagamento</h3><div class="pg-n"><div><span>Valor fechado</span><b class="num">${brl(v)}</b></div><div><span>Recebido</span><b class="num">${brl(r)}</b></div><div><span>Falta</span><b class="num${falta?' falta':''}">${brl(falta)}</b></div></div>${falta?`<form class="pg-f" id="pg-f"><span class="money">R$<input id="pg-v" type="number" min="0" step="0.01" inputmode="decimal" placeholder="${esc(nf(falta,2))}" aria-label="Valor recebido agora"></span><button class="btn" type="submit">Registrar</button><button class="btn out" type="button" id="pg-tudo">Quitar ${esc(brl0(falta))}</button></form>`:''}<div class="f"><label for="det-st">Status do evento</label><select id="det-st">${Object.entries(ST).map(([k,x])=>`<option value="${k}"${k===e.status?' selected':''}>${x}</option>`).join('')}</select></div></section>`
+ +`<section class="sub"><h3 class="mini">Drinks · cerca de ${nf(c.total)}</h3>${c.total?`<p class="mut sm">${nf(e.adultos)} adultos × ${nf(e.horas,1)} h × ${nf(num(e.taxa)||1,2)} drink por pessoa/hora${temDest?` · caipirinhas com ${vp}% vodka e ${100-vp}% pinga`:''}</p><ul class="dl">${Object.entries(c.per).map(([id,n])=>`<li><span>${esc(DRK[id].n)}</span><b class="num">${nf(n)}</b></li>`).join('')}</ul>`:'<p class="mut">Informe adultos, horas e drinks em Editar para o app calcular.</p>'}</section>`
+ +(L.length?`<section class="sub"><h3 class="mini">Lista de insumos</h3><p class="mut sm">Com 10% de margem. Marque o que já foi separado para o evento.</p><ul class="ins">${L.map(l=>{const id=l.i.id;return `<li><input type="checkbox" id="sep-${id}" data-sep="${id}"${sep.has(id)?' checked':''}><label for="sep-${id}"><b>${esc(l.i.n)}</b><span class="mut">usa ${esc(fq(l.i,l.q))}</span></label><span class="num">${esc(fu(l.i,l.un))}</span><span class="num c">${preco(id)?brl(l.custo):'sem preço'}</span></li>`}).join('')}</ul><p class="tot"><span>Custo estimado dos insumos</span><b class="num">${brl(custo)}</b></p>${v?`<p class="tot"><span>Sobra antes de pagar a equipe</span><b class="num">${brl(v-custo)} · ${Math.round((v-custo)/v*100)}%</b></p>`:''}${L.some(l=>!preco(l.i.id))?'<p class="mut sm">Alguns insumos estão sem preço. Defina em Estoque.</p>':''}</section>`:'')
+ +(e.obs?`<section class="sub"><h3 class="mini">Observações</h3><p class="obs">${esc(e.obs)}</p></section>`:'');
+ if(pv&&$('#pg-v'))$('#pg-v').value=pv;
+}
+function abrirDet(id){if(!S.ev.some(x=>x.id===id))return;detId=id;rDet();if(!DD.open)DD.showModal();DD.scrollTop=0}
+function resumo(e){
+ const d=pdate(e.data),c=calc(e),L=linhas(c.need),custo=L.reduce((s,l)=>s+l.custo,0);
+ const out=[`Cheffe dos Drinks · ${e.tipo||'Evento'}`,`${d?cap(SEM[d.getDay()])+', '+d.toLocaleDateString('pt-BR'):'Sem data'}${e.hora?' às '+hfmt(e.hora):''}${e.cidade?' · '+e.cidade:''}${e.local?' ('+e.local+')':''}`,`Cliente: ${e.cliente||'Sem nome'}`,`${nf(e.adultos)} adultos · ${nf(e.horas,1)} h de bar · cerca de ${nf(c.total)} drinks`];
+ if(c.total)out.push('Drinks: '+Object.entries(c.per).map(([id,n])=>`${DRK[id].n} (${nf(n)})`).join(', '));
+ if(L.length){out.push('','Insumos (com 10% de margem):',...L.map(l=>`- ${l.i.n}: ${fu(l.i,l.un)}`));if(custo)out.push(`Custo estimado: ${brl(custo)}`)}
+ return out.join('\n');
+}
+
+/* ---------- Formulário ---------- */
+let editId=null,editBase=null;
+const CAMPOS=['cliente','tipo','status','data','hora','cidade','local','contato','origem','adultos','horas','taxa','vodka','valor','recebido','obs'];
+function setDrinks(sel){$('#fe-drinks').innerHTML=DR.map(d=>`<button type="button" class="dchip" data-d="${d.id}" aria-pressed="${sel.includes(d.id)}">${esc(d.n)}</button>`).join('')}
+function lerForm(){const g=k=>$('#fe-'+k).value.trim();return {cliente:g('cliente'),tipo:g('tipo'),status:g('status')||'orcamento',data:g('data'),hora:g('hora'),cidade:g('cidade'),local:g('local'),contato:g('contato'),origem:g('origem'),adultos:Math.max(0,Math.round(num(g('adultos')))),horas:Math.max(0,num(g('horas'))),taxa:num(g('taxa'))||1,vodka:Math.round(num(g('vodka'))),drinks:$$('#fe-drinks [aria-pressed="true"]').map(b=>b.dataset.d),valor:Math.max(0,num(g('valor'))),recebido:Math.max(0,num(g('recebido'))),obs:g('obs')}}
+function prevForm(){
+ const n=lerForm(),c=calc(n),custo=linhas(c.need).reduce((s,l)=>s+l.custo,0);
+ $('#fe-vo').textContent=`${n.vodka}% vodka e ${100-n.vodka}% pinga`;
+ $('#fe-prev').textContent=c.total?`≈ ${nf(c.total)} drinks · insumos ≈ ${brl0(custo)}${n.valor?` · sobra ≈ ${brl0(n.valor-custo)}`:''}`:'Informe adultos, horas e drinks para ver o cálculo.';
+}
+function abrirForm(ev){
+ editId=ev?ev.id:null;editBase=ev?clone(ev):null;
+ const v=ev||{tipo:'Aniversário',status:'orcamento',hora:'20:00',cidade:'Caraguatatuba',origem:'Instagram',horas:5,taxa:1,vodka:60,drinks:['limao','maracuja','morango','abacaxi']};
+ if(v.tipo&&!TIPOS.includes(v.tipo))$('#fe-tipo').insertAdjacentHTML('beforeend',`<option>${esc(v.tipo)}</option>`);
+ if(v.origem&&!ORIG.includes(v.origem))$('#fe-origem').insertAdjacentHTML('beforeend',`<option>${esc(v.origem)}</option>`);
+ for(const k of CAMPOS)$('#fe-'+k).value=v[k]??'';
+ if(v.vodka==null||v.vodka==='')$('#fe-vodka').value=60;
+ if(!num(v.taxa))$('#fe-taxa').value=1;
+ setDrinks(v.drinks||[]);
+ $('#fe-tit').textContent=ev?'Editar evento':'Novo evento';
+ $('#fe-err').hidden=true;prevForm();
+ if(!FE.open)FE.showModal();FE.scrollTop=0;
+}
+
+/* ---------- Receita ---------- */
+let drId=null;
+function custoDr(){const r={};$$('#dr-rec input').forEach(i=>{r[i.dataset.k]=num(i.value)});const c=custoRec(r);$('#dr-c').textContent=c.ok?`Custo por dose ≈ ${brl(c.s)}${'dest' in r?' (60% vodka e 40% pinga)':''}, com os preços do Estoque.`:'Defina os preços no Estoque para ver o custo por dose.'}
+function fillDrink(id){
+ const d=DRK[id],r=receita(id),f=FOTOS.find(x=>x.f===d.f);
+ $('#dr-ph').innerHTML=d.f?`<img src="fotos/g/${d.f}.jpg" width="960" height="1280" alt="${esc(f?f.c:d.n)}">`:batida('d');
+ $('#dr-t').textContent=d.n;$('#dr-d').textContent=d.d;
+ $('#dr-rec').innerHTML=Object.entries(r).map(([k,q])=>{const nm=k==='dest'?'Vodka ou pinga':INK[k]?INK[k].n:k,u=k==='dest'?'ml':INK[k]?INK[k].b:'';return `<div class="rl"><label for="rq-${esc(k)}">${esc(nm)}</label><span class="qu"><input id="rq-${esc(k)}" data-k="${esc(k)}" type="number" min="0" step="any" inputmode="decimal" value="${esc(String(num(q)))}"><span>${esc(u)}</span></span></div>`}).join('');
+ custoDr();
+}
+function abrirDrink(id){if(!DRK[id])return;drId=id;fillDrink(id);if(!FDr.open)FDr.showModal();FDr.scrollTop=0}
+
+/* ---------- Dados ---------- */
+const Q={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function put(path,body){
+ const q=Q[path]||(Q[path]={run:false,has:false,body:null});
+ q.body=body;q.has=true;if(q.run)return;q.run=true;
+ while(q.has){
+  const b=q.body;q.has=false;
+  for(let t=0;t<2;t++){
+   try{const ref=DB.doc(path);if(b===null)await ref.delete();else await ref.set(b);break}
+   catch(e){const c=e&&e.code;if(c==='unavailable'&&t===0){await sleep(400+Math.random()*600);continue}
+    toast(c==='invalid_argument'?'Você só pode ver este app: a mudança não foi salva.':c==='quota_exceeded'?'O espaço de dados do app encheu. Apague eventos antigos para liberar.':'Não consegui salvar agora. Tente de novo.');break}
+  }
+ }
+ q.run=false;
+}
+function persist(){if(S.mode!=='local')return;try{localStorage.setItem(LS,JSON.stringify({ev:S.ev,est:S.est,rec:S.rec,estEx:S.estEx}))}catch(e){toast('Não consegui salvar neste navegador.')}}
+async function carregarExemplos(){
+ try{
+  const r=await fetch('exemplos.json',{cache:'no-store'});if(!r.ok)throw new Error(String(r.status));const x=await r.json();
+  const ref=pdate(x.ref||'2026-12-05'),off=Math.round((pdate(hoje())-ref)/864e5/7)*7;
+  const mv=s=>{const d=pdate(s);if(!d)return s;d.setDate(d.getDate()+off);return dkey(d)};
+  S.ev=(Array.isArray(x.ev)?x.ev:[]).map(e=>Object.assign({},e,{data:mv(e.data),exemplo:true}));S.est=clone(x.est||{});S.estEx=true;
+  persist();render();toast('Exemplos carregados. Para tirar, use "Apagar exemplos".');
+ }catch(e){toast('Não consegui carregar os exemplos.')}
+}
+const limpa=n=>{const o=clone(n);delete o.id;return o};
+function salvarEv(n){const i=S.ev.findIndex(x=>x.id===n.id);if(i>=0)S.ev[i]=n;else S.ev.push(n);render();if(S.mode==='local')persist();else if(DB)put('eventos/'+n.id,limpa(n))}
+function excluirEv(id){const e=S.ev.find(x=>x.id===id);if(!e)return;const bk=clone(e);S.ev=S.ev.filter(x=>x.id!==id);render();if(S.mode==='local')persist();else if(DB)put('eventos/'+id,null);toast('Evento excluído.',()=>salvarEv(bk))}
+let tEst=0;
+function salvarEst(){S.estEx=false;editEst=Date.now();if(S.mode==='local'){persist();return}clearTimeout(tEst);tEst=setTimeout(()=>{if(DB)put('config/estoque',{itens:clone(S.est)})},500)}
+function salvarRec(){if(S.mode==='local')persist();else if(DB)put('config/receitas',{r:clone(S.rec)});render()}
+function modoLocal(){S.mode='local';try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x){S.ev=Array.isArray(x.ev)?x.ev:[];S.est=x.est||{};S.rec=x.rec||{};S.estEx=!!x.estEx}}catch(e){}render()}
+async function iniciar(){
+ let db=null;
+ try{db=window.claude&&typeof window.claude.use==='function'?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){modoLocal();return}
+ DB=db;render();
+ const vistos=new Set(),aviso=$('#aviso');
+ let tm=setTimeout(()=>{tm=0;aviso.textContent=S.ev.length?'A conexão está lenta: os dados podem estar desatualizados.':'Os dados ainda não carregaram. Confira a internet: o app continua tentando.';aviso.hidden=false},10000);
+ const ok=k=>{vistos.add(k);if(vistos.size===3){if(tm){clearTimeout(tm);tm=0}aviso.hidden=true}};
+ const erro=()=>{if(tm){clearTimeout(tm);tm=0}S.mode='off';aviso.textContent='Perdi a conexão com os dados. O que aparece pode estar desatualizado e as mudanças não serão salvas.';aviso.hidden=false;render()};
+ try{
+  db.collection('eventos').onSnapshot(s=>{if(S.mode==='carregando')S.mode='db';S.ev=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));if(!s.metadata.fromCache)ok('ev');render()},erro);
+  db.doc('config/estoque').onSnapshot(d=>{if(!d.metadata.fromCache)ok('est');if(d.metadata.hasPendingWrites||Date.now()-editEst<2500)return;const x=d.exists?d.data():{};S.est=clone(x.itens||{});S.estEx=!!x.exemplo;render()},erro);
+  db.doc('config/receitas').onSnapshot(d=>{if(!d.metadata.fromCache)ok('rec');const x=d.exists?d.data():{};S.rec=clone(x.r||{});render()},erro);
+ }catch(e){erro()}
+}
+
+/* ---------- Tela ---------- */
+const VIEWS=['inicio','agenda','cardapio','estoque','fotos'];
+function setSync(){const s=$('#sync');s.className='sync '+S.mode;$('#sync-t').textContent={db:'Salvo na nuvem',local:'Só neste aparelho',carregando:'Conectando…',off:'Sem conexão'}[S.mode]||''}
+function keepFocus(fn){const a=document.activeElement,id=a&&a!==document.body?a.id:'';fn();if(id){const n=document.getElementById(id);if(n&&n!==a)n.focus({preventScroll:true})}}
+function render(){keepFocus(()=>{({inicio:rInicio,agenda:rAgenda,cardapio:rCardapio,estoque:rEstoque,fotos:()=>{}})[vista]();if(DD.open)rDet()});setSync()}
+function rota(){const h=location.hash.slice(1);vista=VIEWS.includes(h)?h:'inicio';for(const v of VIEWS)$('#v-'+v).hidden=v!==vista;$$('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===vista?'page':'false'));render()}
+let tT=0,undoFn=null;const canPop=typeof T.showPopover==='function';
+if(canPop)T.hidden=false;
+function toast(msg,undo){
+ $('#toast-t').textContent=msg;undoFn=undo||null;$('#toast-u').hidden=!undo;
+ if(canPop){try{T.hidePopover()}catch(e){}try{T.showPopover()}catch(e){}}else T.hidden=false;
+ clearTimeout(tT);tT=setTimeout(fecharToast,undo?7000:3500);
+}
+function fecharToast(){undoFn=null;if(canPop){try{T.hidePopover()}catch(e){}}else T.hidden=true}
+async function copiar(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){$('#cp-tx').value=t;if(!CP.open)CP.showModal();$('#cp-tx').focus();$('#cp-tx').select()}}
+
+/* ---------- Eventos de interface ---------- */
+window.addEventListener('hashchange',()=>{rota();window.scrollTo(0,0)});
+document.addEventListener('click',ev=>{
+ if(ev.target.closest('#carregar-ex')){carregarExemplos();return}
+ const t=ev.target.closest('[data-close],[data-novo],[data-open],[data-drink]');if(!t)return;
+ if(t.matches('[data-close]')){const d=t.closest('dialog');if(d)d.close();return}
+ if(t.matches('[data-novo]')){abrirForm(null);return}
+ if(t.matches('[data-open]')){abrirDet(t.dataset.open);return}
+ abrirDrink(t.dataset.drink);
+});
+$$('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target===d)d.close()}));
+$('#toast-u').addEventListener('click',()=>{const f=undoFn;fecharToast();if(f)f()});
+$('#apagar-ex').addEventListener('click',async()=>{
+ const ex=S.ev.filter(e=>e.exemplo).map(clone);if(!ex.length)return;
+ S.ev=S.ev.filter(e=>!e.exemplo);render();
+ if(S.mode==='local')persist();else if(DB){for(const e of ex)await put('eventos/'+e.id,null)}
+ toast(`${plural(ex.length,'evento de exemplo apagado','eventos de exemplo apagados')}.`,async()=>{for(const e of ex){S.ev.push(e);if(S.mode!=='local'&&DB)await put('eventos/'+e.id,limpa(e))}persist();render()});
+});
+$$('#v-agenda [data-q]').forEach(b=>b.addEventListener('click',()=>{AG.q=b.dataset.q;$$('#v-agenda [data-q]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rAgenda()}));
+$$('#v-agenda [data-st]').forEach(b=>b.addEventListener('click',()=>{AG.st=b.dataset.st;$$('#v-agenda [data-st]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rAgenda()}));
+$('#ag-q').addEventListener('input',e=>{AG.busca=e.target.value;rAgenda()});
+$$('#v-estoque [data-dias]').forEach(b=>b.addEventListener('click',()=>{ES.dias=+b.dataset.dias;$$('#v-estoque [data-dias]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rEstoque()}));
+$('#es-orc').addEventListener('change',e=>{ES.orc=e.target.checked;rEstoque()});
+const itemEst=id=>S.est[id]||(S.est[id]={preco:0,estoque:0});
+$('#es-b').addEventListener('change',e=>{const i=e.target,id=i.dataset.id;if(!id||!INK[id])return;const o=itemEst(id);if(i.dataset.f==='preco')o.preco=Math.max(0,Math.round(num(i.value)*100)/100);else o.estoque=Math.max(0,Math.round(num(i.value)));salvarEst();rEstoque()});
+$('#es-b').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b||!INK[b.dataset.id])return;const o=itemEst(b.dataset.id);o.estoque=Math.max(0,num(o.estoque)+Number(b.dataset.step));salvarEst();rEstoque()});
+$('#es-cp').addEventListener('click',()=>{
+ const {evs,rows,custo}=nec(ES.dias,ES.orc),f=rows.filter(r=>r.falta);
+ const t=[`Lista de compras · próximos ${ES.dias} dias (${plural(evs.length,'evento','eventos')})`,...(f.length?f.map(r=>`- ${r.i.n}: ${fu(r.i,r.falta)}${r.custo?' ≈ '+brl(r.custo):''}`):['- Nada a comprar: o estoque cobre tudo.']),...(custo?['',`Total estimado: ${brl(custo)}`]:[])].join('\n');
+ copiar(t,'Lista de compras copiada.');
+});
+function pagar(v){const e=S.ev.find(x=>x.id===detId);if(!e||!(v>0))return;const bk=clone(e),n=clone(e);n.recebido=Math.round((num(n.recebido)+v)*100)/100;salvarEv(n);toast(`Pagamento de ${brl(v)} registrado.`,()=>salvarEv(bk))}
+$('#det-b').addEventListener('submit',ev=>{if(ev.target.id!=='pg-f')return;ev.preventDefault();const i=$('#pg-v'),v=num(i.value);i.value='';pagar(v)});
+$('#det-b').addEventListener('click',ev=>{if(!ev.target.closest('#pg-tudo'))return;const e=S.ev.find(x=>x.id===detId);if(e)pagar(Math.max(0,num(e.valor)-num(e.recebido)))});
+$('#det-b').addEventListener('change',ev=>{const t=ev.target,e=S.ev.find(x=>x.id===detId);if(!e)return;if(t.id==='det-st'){const n=clone(e);n.status=t.value;salvarEv(n);toast(`Status: ${ST[t.value]||t.value}.`)}else if(t.dataset.sep){const n=clone(e),s=new Set(n.sep||[]);if(t.checked)s.add(t.dataset.sep);else s.delete(t.dataset.sep);n.sep=[...s];salvarEv(n)}});
+$('#det-ed').addEventListener('click',()=>{const e=S.ev.find(x=>x.id===detId);if(!e)return;DD.close();abrirForm(e)});
+$('#det-cp').addEventListener('click',()=>{const e=S.ev.find(x=>x.id===detId);if(e)copiar(resumo(e),'Resumo copiado. É só colar no WhatsApp.')});
+const delB=$('#det-del');let arm=0,armT=0;
+const desarma=()=>{arm=0;clearTimeout(armT);delB.querySelector('span').textContent='Excluir';delB.classList.remove('armed')};
+delB.addEventListener('click',()=>{if(Date.now()-arm<4000){const id=detId;desarma();DD.close();excluirEv(id)}else{arm=Date.now();delB.querySelector('span').textContent='Toque de novo para excluir';delB.classList.add('armed');clearTimeout(armT);armT=setTimeout(desarma,4000)}});
+DD.addEventListener('close',desarma);
+$('#fe-drinks').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));prevForm()});
+$('#f-ev').addEventListener('input',prevForm);
+$('#f-ev').addEventListener('submit',ev=>{
+ ev.preventDefault();const n=lerForm();
+ if(!n.cliente||!n.data){$('#fe-err').hidden=false;return}
+ const base=editBase||{};n.id=editId||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));n.criado=base.criado||Date.now();if(base.sep)n.sep=base.sep;
+ const novo=!editId;FE.close();salvarEv(n);toast(novo?'Evento salvo na agenda.':'Evento atualizado.');
+});
+$('#dr-rec').addEventListener('input',custoDr);
+$('#dr-ok').addEventListener('click',()=>{const r={};$$('#dr-rec input').forEach(i=>{r[i.dataset.k]=Math.max(0,num(i.value))});S.rec=Object.assign({},S.rec,{[drId]:r});salvarRec();FDr.close();toast('Receita salva. Os cálculos já usam a receita nova.')});
+$('#dr-pad').addEventListener('click',()=>{const r=Object.assign({},S.rec);delete r[drId];S.rec=r;salvarRec();fillDrink(drId);toast('Receita padrão de volta.')});
+
+/* ---------- Fotos ---------- */
+const stg=$('#stage');let fi=0,raf=0;
+stg.innerHTML=FOTOS.map((f,i)=>`<figure class="sl"><img src="fotos/g/${f.f}.jpg" width="960" height="1280" alt="${esc(f.c)}"${i?' loading="lazy"':''}><figcaption>${esc(f.c)}</figcaption></figure>`).join('');
+$('#thumbs').innerHTML=FOTOS.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}: ${esc(f.c)}" aria-current="${i===0}"><img src="fotos/p/${f.f}.jpg" width="480" height="640" alt="" loading="lazy"></button>`).join('');
+const marcaF=()=>{$('#ft-n').textContent=`${fi+1} de ${FOTOS.length}`;$$('#thumbs button').forEach((b,i)=>b.setAttribute('aria-current',String(i===fi)))};
+const irF=i=>{fi=(i+FOTOS.length)%FOTOS.length;stg.scrollTo({left:fi*stg.clientWidth,behavior:'smooth'});marcaF()};
+stg.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(stg.scrollLeft/Math.max(1,stg.clientWidth));if(i!==fi&&i>=0&&i<FOTOS.length){fi=i;marcaF()}})},{passive:true});
+$('#ft-p').addEventListener('click',()=>irF(fi-1));
+$('#ft-n2').addEventListener('click',()=>irF(fi+1));
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)irF(+b.dataset.i)});
+stg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();irF(fi-1)}else if(e.key==='ArrowRight'){e.preventDefault();irF(fi+1)}});
+marcaF();
+
+/* ---------- Início ---------- */
+$('#fe-tipo').innerHTML=TIPOS.map(t=>`<option>${esc(t)}</option>`).join('');
+$('#fe-status').innerHTML=Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#fe-origem').innerHTML=ORIG.map(o=>`<option>${esc(o)}</option>`).join('');
+$('#cidades').innerHTML=CIDADES.map(c=>`<option value="${esc(c)}"></option>`).join('');
+rota();
+iniciar();
+}
+</script>
+</body>
+</html>
