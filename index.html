@@ -221,7 +221,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
  <div class="equipe">
   <div class="equipe-in">
    <figure><img src="fotos/p/equipe.jpg" srcset="fotos/p/equipe.jpg 480w, fotos/g/equipe.jpg 900w" sizes="(max-width:700px) 92vw, 420px" width="480" height="853" alt="A equipe da Cheffe dos Drinks uniformizada, ao lado do balcão montado" loading="lazy"></figure>
-   <div><span class="lbl-n">Quem faz o bar</span><h2>A equipe</h2><p>Bartenders uniformizados, de colete e gravata-borboleta, que montam o balcão e servem do primeiro ao último drink da festa.</p><div class="row"><a class="btn mint" href="#fotos">Ver fotos do bar</a></div></div>
+   <div><span class="lbl-n">Quem faz o bar</span><h2>Equipe Alpha</h2><p>Bartenders uniformizados, de colete e gravata-borboleta, que montam o balcão e servem do primeiro ao último drink da festa.</p><div class="row"><a class="btn mint" href="#fotos">Conheça nossa equipe</a></div></div>
   </div>
  </div>
 </section>
@@ -328,7 +328,43 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .thumbs button[aria-current=true]{border-color:var(--ac)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 </style>
+<style>
+.vit{max-width:1240px;margin:0 auto clamp(30px,4vw,48px);padding:clamp(18px,3vw,30px);background:var(--n0);color:var(--mint);border-radius:4px;position:relative;overflow:hidden}
+.vit::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--sage),transparent);box-shadow:0 0 30px 8px rgba(142,182,155,.3)}
+.vit h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase;letter-spacing:.04em;color:var(--mint)}
+.vit-h p{margin-top:6px;color:rgba(218,241,222,.82);max-width:60ch}
+.vit-g{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:clamp(320px,40vw,540px);gap:14px;margin-top:20px}
+.vit figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.vit .ph{overflow:hidden;border-radius:4px;border:1px solid rgba(142,182,155,.35);box-shadow:0 0 0 5px rgba(142,182,155,.06)}
+.vit img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.vit figure:hover img{transform:scale(1.03)}
+.vit figcaption{font-size:14px;color:rgba(218,241,222,.8)}
+.vit figcaption b{display:block;font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+@media(max-width:700px){.vit-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(230px,62vw,380px)}.vit-g figure:first-child{grid-column:1/-1}}
+.sa{max-width:1240px;margin:0 auto clamp(30px,4vw,48px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(18px,3vw,30px);background:var(--band);border:1px solid var(--line);border-radius:4px}
+.sa figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--n0)}
+.sa img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.sa h2{font-size:clamp(30px,4vw,44px);text-transform:uppercase;letter-spacing:.04em}
+.sa p{margin-top:10px;color:var(--mut);max-width:56ch}
+.sa-l{list-style:none;margin:18px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.sa-l li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sa-l b{font-weight:500}
+.sa-l span{font-size:13px;color:var(--mut);text-align:right}
+@media(max-width:760px){.sa{grid-template-columns:minmax(0,1fr)}.sa figure{aspect-ratio:1}.sa-l{grid-template-columns:minmax(0,1fr)}}
+</style>
 <section class="view band" id="v-fotos" hidden>
+ <div class="vit">
+  <div class="vit-h"><span class="lbl-n">Equipe Alpha</span><h2>Conheça nossa equipe</h2><p>Bartenders uniformizados, de colete e gravata-borboleta, que montam o balcão e servem do primeiro ao último drink da festa.</p></div>
+  <div class="vit-g">
+   <figure><div class="ph"><img src="fotos/g/equipe.jpg" width="900" height="1600" alt="A Equipe Alpha da Cheffe dos Drinks uniformizada, ao lado do balcão montado" style="object-position:50% 62%" loading="lazy"></div><figcaption><b>Equipe Alpha</b>Todo mundo junto no bar montado</figcaption></figure>
+   <figure><div class="ph"><img src="fotos/g/bartender.jpg" width="900" height="1600" alt="Felippete de colete e gravata-borboleta ao lado do balcão da Cheffe dos Drinks" style="object-position:60% 45%" loading="lazy"></div><figcaption><b>Felippete</b>No balcão da Cheffe</figcaption></figure>
+   <figure><div class="ph"><img src="fotos/g/bartender-2.jpg" width="900" height="1600" alt="Felippete apoiado no balcão, ao lado do letreiro @cheffedosdrinks" style="object-position:62% 45%" loading="lazy"></div><figcaption><b>Felippete</b>Com o letreiro @cheffedosdrinks</figcaption></figure>
+  </div>
+ </div>
+ <div class="sa">
+  <figure><img src="fotos/g/balcao-led.jpg" width="900" height="1600" alt="Dois jovens da equipe no balcão iluminado da Cheffe, preparando drinks sem álcool" loading="lazy"></figure>
+  <div><span class="lbl-n" style="color:var(--mut)">Para crianças e para quem não bebe</span><h2>Drinks não alcoólicos</h2><p>O bar também serve drinks sem álcool, preparados no mesmo balcão e com o mesmo cuidado. Eles entram no cálculo de cada evento pelo campo "Pessoas sem álcool".</p><ul class="sa-l" id="sa-l"></ul><div class="row"><a class="btn" href="#cardapio" id="sa-ver">Ver no cardápio</a></div></div>
+ </div>
  <div class="vh"><div><h2>Fotos do bar</h2><p>Fotos dos eventos da Cheffe dos Drinks. Deslize ou use as setas.</p></div><span class="mut num" id="ft-n"></span></div>
  <div class="palco"><div class="stage" id="stage" tabindex="0" aria-label="Fotos do bar"></div><button class="nb p" type="button" id="ft-p" aria-label="Foto anterior"><svg class="i" aria-hidden="true"><use href="#i-chev-l"/></svg></button><button class="nb n" type="button" id="ft-n2" aria-label="Próxima foto"><svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
  <div class="thumbs" id="thumbs"></div>
@@ -553,10 +589,7 @@ let DRALL=DR,DRK=Object.fromEntries(DR.map(d=>[d.id,d]));
 const COR0=['#A9CFB4','#235347'];
 function refazDrinks(){const extra=Object.entries(S.drk||{}).filter(([id,d])=>d&&d.n&&!DR.some(x=>x.id===id)).map(([id,d])=>({id,n:String(d.n),d:String(d.d||''),f:'',a:d.a!==false,meu:true,cor:d.a===false?['#BFE3C8','#3E7766']:COR0,r:d.r||{}}));DRALL=DR.concat(extra.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR')));DRK=Object.fromEntries(DRALL.map(d=>[d.id,d]))}
 const FOTOS=[
-{f:'equipe',c:'A equipe da Cheffe dos Drinks ao lado do balcão'},
 {f:'bar',c:'O bar montado, com o letreiro e a luz verde sob o balcão'},
-{f:'balcao-led',c:'O balcão com o logo da Cheffe e a luz verde, preparando os drinks sem álcool'},
-{f:'bartender',c:'Bartender da Cheffe no balcão, com o letreiro @cheffedosdrinks'},
 {f:'noiva',c:'Taça personalizada da noiva, com o recado da Cheffe'},
 {f:'espelho',c:'Espelho de fotos com o @cheffedosdrinks no painel verde'},
 {f:'limao',c:'Limão cortado ao lado do cardápio da festa'},
@@ -817,7 +850,8 @@ async function iniciar(){
 const VIEWS=['inicio','agenda','cardapio','estoque','fotos'];
 function setSync(){const s=$('#sync');s.className='sync '+S.mode;$('#sync-t').textContent={db:'Salvo na nuvem',local:'Só neste aparelho',carregando:'Conectando…',off:'Sem conexão'}[S.mode]||''}
 function keepFocus(fn){const a=document.activeElement,id=a&&a!==document.body?a.id:'';fn();if(id){const n=document.getElementById(id);if(n&&n!==a)n.focus({preventScroll:true})}}
-function render(){keepFocus(()=>{({inicio:rInicio,agenda:rAgenda,cardapio:rCardapio,estoque:rEstoque,fotos:()=>{}})[vista]();if(DD.open)rDet()});setSync()}
+function rFotos(){const L=DRALL.filter(d=>d.a===false);$('#sa-l').innerHTML=L.length?L.map(d=>`<li><b>${esc(d.n)}</b><span>${esc(d.d)}</span></li>`).join(''):'<li class="vazio">Nenhum drink sem álcool no cardápio.</li>'}
+function render(){keepFocus(()=>{({inicio:rInicio,agenda:rAgenda,cardapio:rCardapio,estoque:rEstoque,fotos:rFotos})[vista]();if(DD.open)rDet()});setSync()}
 function rota(){const h=location.hash.slice(1);vista=VIEWS.includes(h)?h:'inicio';for(const v of VIEWS)$('#v-'+v).hidden=v!==vista;$$('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===vista?'page':'false'));render()}
 let tT=0,undoFn=null;const canPop=typeof T.showPopover==='function';
 if(canPop)T.hidden=false;
@@ -881,6 +915,7 @@ $('#f-ev').addEventListener('submit',ev=>{
 $('#dr-rec').addEventListener('input',custoDr);
 $$('#v-cardapio [data-ca]').forEach(b=>b.addEventListener('click',()=>{CA.f=b.dataset.ca;$$('#v-cardapio [data-ca]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rCardapio()}));
 $('#nd-abrir').addEventListener('click',abrirND);
+$('#sa-ver').addEventListener('click',()=>{CA.f='sem';$$('#v-cardapio [data-ca]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.ca==='sem')))});
 $('#cards').addEventListener('click',e=>{if(e.target.closest('#nd-card'))abrirND()});
 $('#fe-servico').addEventListener('change',()=>{modoServ();prevForm()});
 $('#nd-tipo').addEventListener('change',e=>{$('[data-nd="dest"]').hidden=e.target.value!=='com'});
