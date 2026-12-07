@@ -748,7 +748,10 @@ function resumo(e){
  const out=[`Cheffe dos Drinks · ${e.tipo||'Evento'}`,`${d?cap(SEM[d.getDay()])+', '+d.toLocaleDateString('pt-BR'):'Sem data'}${e.hora?' às '+hfmt(e.hora):''}${e.cidade?' · '+e.cidade:''}${e.local?' ('+e.local+')':''}`,`Cliente: ${e.cliente||'Sem nome'}`];
  if(ehBalcao(e)){const dv=pdate(e.devolucao);out.push(`Aluguel de balcão${e.entrega?' · '+e.entrega:''}${dv?' · devolução em '+dv.toLocaleDateString('pt-BR'):''}`);return out.join('\n')}
  out.push(`${nf(e.adultos)} adultos${num(e.semAlc)?` e ${nf(e.semAlc)} sem álcool`:''} · ${nf(e.horas,1)} h de bar · cerca de ${nf(c.total)} drinks`);
- if(c.total)out.push('Drinks: '+Object.entries(c.per).map(([id,n])=>`${DRK[id].n} (${nf(n)})`).join(', '));
+ const lst=f=>Object.entries(c.per).filter(([id])=>f(id)).map(([id,n])=>`${DRK[id].n} (${nf(n)})`).join(', ');
+ const la=lst(id=>!sAlc(id)),ls=lst(sAlc);
+ if(la)out.push('Drinks com álcool: '+la);
+ out.push(ls?`Opção sem álcool${num(e.semAlc)?` (${nf(e.semAlc)} pessoas)`:''}: ${ls}`:num(e.semAlc)?`Opção sem álcool: ${nf(e.semAlc)} pessoas, drinks ainda não escolhidos`:'Opção sem álcool: não incluída neste evento');
  if(L.length){out.push('','Insumos (com 10% de margem):',...L.map(l=>`- ${l.i.n}: ${fu(l.i,l.un)}`));if(custo)out.push(`Custo estimado: ${brl(custo)}`)}
  return out.join('\n');
 }
