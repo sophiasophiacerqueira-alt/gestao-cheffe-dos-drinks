@@ -860,6 +860,7 @@ const LSB='cheffe-gestao-ult-backup';
 function dadosUlt(){try{const t=localStorage.getItem(LSB);const d=t?new Date(+t):null;$('#ult-bk').textContent=d?`Último backup baixado em ${d.toLocaleDateString('pt-BR')}.`:'Nenhum backup baixado ainda.'}catch(e){}}
 function baixarBackup(){
  const pac={app:'cheffe-gestao',v:1,em:new Date().toISOString(),ev:S.ev,est:S.est,rec:S.rec,drk:S.drk};
+ if(window.claude){copiar(JSON.stringify(pac),'Backup copiado. Cole num e-mail ou no WhatsApp para guardar.');return}
  try{const u=URL.createObjectURL(new Blob([JSON.stringify(pac,null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`cheffe-dos-drinks-backup-${hoje()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);try{localStorage.setItem(LSB,String(Date.now()))}catch(e){}dadosUlt();toast(`Backup baixado com ${plural(S.ev.length,'evento','eventos')}.`)}
  catch(e){copiar(JSON.stringify(pac),'Backup copiado. Cole num e-mail ou no WhatsApp para guardar.')}
 }
