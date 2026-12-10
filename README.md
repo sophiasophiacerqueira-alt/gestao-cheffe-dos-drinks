@@ -16,13 +16,14 @@ Cálculo dos drinks: adultos que bebem × horas de bar × drinks por pessoa por 
 
 É um site estático (HTML, CSS e JavaScript num arquivo só). Abra o `index.html` num navegador
 ou sirva a pasta com qualquer servidor estático. Fora do Claude, os dados ficam salvos no próprio
-navegador (localStorage).
+navegador (localStorage). Use o botão Baixar backup, no Início, para guardar uma cópia dos dados, e Restaurar backup para trazer de volta.
 
 ## Estrutura
 
 ```
 index.html      app completo
 favicon.svg     ícone da aba (logo da Cheffe)
+manifest.webmanifest e icone-*.png   app na Tela de Início do celular
 exemplos.json   eventos e estoque de exemplo para testar
 fotos/g/        fotos grandes
 fotos/p/        miniaturas

@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestão Cheffe dos Drinks</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cheffe">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#051F20">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,6 +196,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lr b{display:block;font-weight:500}
 .lr .mut{display:block;font-size:14px}
 .equipe{padding:0 max(5vw,16px) clamp(30px,4vw,56px)}
+.dados{padding:0 max(5vw,16px) clamp(30px,4vw,56px)}
+.dados-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding:18px 22px;border:1px solid var(--line);border-radius:4px;background:var(--sf)}
+.dados h2{font-size:clamp(23px,2.6vw,27px);text-transform:uppercase;letter-spacing:.06em}
+.dados p{margin-top:6px;color:var(--mut);max-width:70ch;font-size:15px}
+.dados .row{margin:0}
+.dados .ult{font-size:13px;color:var(--mut);margin-top:6px}
 .equipe-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(18px,3vw,28px);background:var(--n0);color:var(--mint);border-radius:4px}
 .equipe figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
 .equipe img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
@@ -216,6 +228,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
    <section><div class="blk-h"><h2 class="sec-t">Faturamento</h2><span class="mut sm">por mês do evento</span></div><p class="achado" id="fat-a"></p><div class="fat" id="fat"></div><div class="leg"><span><i class="c1"></i>Recebido</span><span><i class="c2"></i>A receber</span><span><i class="c3"></i>Em orçamento</span></div></section>
    <section><div class="blk-h"><h2 class="sec-t">Para comprar</h2><span class="mut sm">eventos confirmados dos próximos 14 dias</span></div><div id="comp"></div></section>
    <section><div class="blk-h"><h2 class="sec-t">A receber</h2><b class="num" id="rec-t"></b></div><ul class="lst" id="rec"></ul></section>
+  </div>
+ </div>
+ <div class="dados" id="dados" hidden>
+  <div class="dados-in">
+   <div><h2>Backup dos dados</h2><p>Neste endereço, os eventos, o estoque e os drinks ficam salvos só neste aparelho. Baixe um backup de vez em quando e guarde no WhatsApp ou no e-mail. No iPhone, adicione o app à Tela de Início: assim o Safari não apaga os dados.</p><p class="ult" id="ult-bk"></p></div>
+   <div class="row"><button class="btn" type="button" id="bk-baixar"><svg class="i" aria-hidden="true"><use href="#i-papel"/></svg>Baixar backup</button><label class="btn out" for="bk-arq">Restaurar backup</label><input class="sr" type="file" id="bk-arq" accept=".json,application/json"></div>
   </div>
  </div>
  <div class="equipe">
@@ -304,6 +322,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
 .ck input{width:20px;height:20px;accent-color:var(--ac);margin:0}
 .nota{max-width:1240px;margin:16px auto 0;font-size:14px;color:var(--mut)}
+.tbl tr.sem-uso .nm b{color:var(--mut)}
+.tbl tr.sep td{padding:18px 8px 6px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media(max-width:720px){.tbl tbody tr.sem-uso td.n{display:none}.tbl tbody tr.sep{display:block;padding:18px 0 4px}.tbl tbody tr.sep td{padding:0;border:0}}
 @media(max-width:720px){.tbl thead{display:none}.tbl tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:0}.tbl td.nm{grid-column:1/-1}.tbl td[data-l]::before{content:attr(data-l);display:block;margin-bottom:3px;font-size:13px;color:var(--mut)}.tbl .n{text-align:left}.tbl tfoot tr{display:flex;justify-content:space-between;gap:12px}.tbl tfoot td{padding:14px 0 0}}
 </style>
 <section class="view band" id="v-estoque" hidden>
@@ -434,6 +455,7 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
 .qu input{width:9ch;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:16px;text-align:right}
 .qu span{width:2.2ch;color:var(--mut)}
 .cp-tx{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:15px}
+@media(max-width:600px){.df{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.df .btn{width:100%;padding:0 8px;letter-spacing:.08em}.df .btn.full,.df .prev-c{grid-column:1/-1}.pg-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pg-f .money{grid-column:1/-1}.pg-f .money input{width:100%}.pg-f .btn{width:100%;padding:0 8px}}
 .toast{position:fixed;inset:auto auto calc(84px + env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);margin:0;z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:10px 16px;border:1px solid rgba(142,182,155,.4);border-radius:999px;background:var(--n1);color:var(--mint);font-size:15px}
 .toast[popover]:not(:popover-open){display:none}
 .toast button{background:none;border:0;color:var(--sage);font-weight:600;cursor:pointer;min-height:36px}
@@ -486,7 +508,7 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
     <div class="fg"><div class="f"><label for="fe-valor">Valor fechado (R$)</label><input id="fe-valor" type="number" min="0" step="0.01" inputmode="decimal"></div><div class="f"><label for="fe-recebido">Já recebido (R$)</label><input id="fe-recebido" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
    </fieldset>
    <div class="f"><label for="fe-obs">Observações</label><textarea id="fe-obs" rows="3"></textarea></div>
-   <p class="err" id="fe-err" hidden>Preencha o nome do cliente e a data do evento.</p>
+   <p class="err" id="fe-err" hidden></p>
   </div>
   <div class="df"><p class="prev-c" id="fe-prev"></p><button type="button" class="btn out" data-close>Cancelar</button><button class="btn" type="submit">Salvar evento</button></div>
  </form>
@@ -496,7 +518,7 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
 <dialog id="dlg-det" aria-labelledby="det-t">
  <div class="dh"><span class="mini">Evento</span><button type="button" class="ib" data-close aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <div class="db" id="det-b"></div>
- <div class="df"><button type="button" class="btn out" id="det-del"><svg class="i" aria-hidden="true"><use href="#i-lixo"/></svg><span>Excluir</span></button><button type="button" class="btn out" id="det-cp"><svg class="i" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar resumo</button><button type="button" class="btn" id="det-ed"><svg class="i" aria-hidden="true"><use href="#i-editar"/></svg>Editar</button></div>
+ <div class="df"><button type="button" class="btn out" id="det-del"><svg class="i" aria-hidden="true"><use href="#i-lixo"/></svg><span>Excluir</span></button><button type="button" class="btn out" id="det-cp"><svg class="i" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar resumo</button><button type="button" class="btn full" id="det-ed"><svg class="i" aria-hidden="true"><use href="#i-editar"/></svg>Editar</button></div>
 </dialog>
 
 <dialog id="dlg-dr" aria-labelledby="dr-t">
@@ -720,7 +742,9 @@ const ES={dias:30,orc:false};
 function rEstoque(){
  const {evs,rows,custo}=nec(ES.dias,ES.orc),nfal=rows.filter(r=>r.falta).length;
  $('#es-a').textContent=S.mode==='carregando'?'Carregando…':evs.length?`${plural(evs.length,'evento','eventos')} nos próximos ${ES.dias} dias. ${nfal?`Falta comprar ${plural(nfal,'item','itens')}, cerca de ${brl0(custo)}.`:'O estoque cobre tudo.'}`:`Nenhum evento ${ES.orc?'':'confirmado '}nos próximos ${ES.dias} dias.`;
- $('#es-b').innerHTML=rows.map(r=>{const i=r.i,p=preco(i.id);return `<tr><td class="nm"><b>${esc(i.n)}</b><span>Compra: ${esc(i.cd||i.c[0])}</span></td><td data-l="Preço"><span class="money">R$<input id="pr-${i.id}" data-id="${i.id}" data-f="preco" type="number" min="0" step="0.01" inputmode="decimal" value="${p?String(p):''}" placeholder="0,00" aria-label="Preço de ${esc(i.n)}"></span></td><td data-l="Em estoque"><span class="step"><button type="button" data-step="-1" data-id="${i.id}" aria-label="Tirar um de ${esc(i.n)}">−</button><input id="st-${i.id}" data-id="${i.id}" data-f="estoque" type="number" min="0" step="1" inputmode="numeric" value="${String(r.tem)}" aria-label="Estoque de ${esc(i.n)}"><button type="button" data-step="1" data-id="${i.id}" aria-label="Pôr um de ${esc(i.n)}">+</button></span></td><td class="n num" data-l="Precisa">${r.un?esc(fu(i,r.un)):'—'}</td><td class="n num" data-l="Comprar">${r.falta?`<b class="falta">${esc(fu(i,r.falta))}</b>`:r.un?`<span class="ok">${ico('check')}tem</span>`:'—'}</td><td class="n num" data-l="Custo">${r.custo?brl(r.custo):'—'}</td></tr>`}).join('');
+ const usa=rows.filter(r=>r.un),sem=rows.filter(r=>!r.un);
+ const linha=(r,cl)=>{const i=r.i,p=preco(i.id);return `<tr${cl?` class="${cl}"`:''}><td class="nm"><b>${esc(i.n)}</b><span>Compra: ${esc(i.cd||i.c[0])}</span></td><td data-l="Preço"><span class="money">R$<input id="pr-${i.id}" data-id="${i.id}" data-f="preco" type="number" min="0" step="0.01" inputmode="decimal" value="${p?p.toFixed(2):''}" placeholder="0,00" aria-label="Preço de ${esc(i.n)}"></span></td><td data-l="Em estoque"><span class="step"><button type="button" data-step="-1" data-id="${i.id}" aria-label="Tirar um de ${esc(i.n)}">−</button><input id="st-${i.id}" data-id="${i.id}" data-f="estoque" type="number" min="0" step="1" inputmode="numeric" value="${String(r.tem)}" aria-label="Estoque de ${esc(i.n)}"><button type="button" data-step="1" data-id="${i.id}" aria-label="Pôr um de ${esc(i.n)}">+</button></span></td><td class="n num" data-l="Precisa">${r.un?esc(fu(i,r.un)):'—'}</td><td class="n num" data-l="Comprar">${r.falta?`<b class="falta">${esc(fu(i,r.falta))}</b>`:r.un?`<span class="ok">${ico('check')}tem</span>`:'—'}</td><td class="n num" data-l="Custo">${r.custo?brl(r.custo):'—'}</td></tr>`};
+ $('#es-b').innerHTML=usa.map(r=>linha(r,'')).join('')+(sem.length?`<tr class="sep"><td colspan="6">${usa.length?'Sem uso nos eventos do período':'Nenhum insumo em uso no período'}: ajuste preço e estoque quando precisar</td></tr>`+sem.map(r=>linha(r,'sem-uso')).join(''):'');
  $('#es-tot').textContent=brl(custo);
  $('#ex-es').hidden=!S.estEx;
 }
@@ -832,7 +856,21 @@ function excluirEv(id){const e=S.ev.find(x=>x.id===id);if(!e)return;const bk=clo
 let tEst=0;
 function salvarEst(){S.estEx=false;editEst=Date.now();if(S.mode==='local'){persist();return}clearTimeout(tEst);tEst=setTimeout(()=>{if(DB)put('config/estoque',{itens:clone(S.est)})},500)}
 function salvarRec(){refazDrinks();if(S.mode==='local')persist();else if(DB)put('config/receitas',{r:clone(S.rec),d:clone(S.drk)});render()}
-function modoLocal(){S.mode='local';try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x){S.ev=Array.isArray(x.ev)?x.ev:[];S.est=x.est||{};S.rec=x.rec||{};S.drk=x.drk||{};S.estEx=!!x.estEx}}catch(e){}refazDrinks();render()}
+const LSB='cheffe-gestao-ult-backup';
+function dadosUlt(){try{const t=localStorage.getItem(LSB);const d=t?new Date(+t):null;$('#ult-bk').textContent=d?`Último backup baixado em ${d.toLocaleDateString('pt-BR')}.`:'Nenhum backup baixado ainda.'}catch(e){}}
+function baixarBackup(){
+ const pac={app:'cheffe-gestao',v:1,em:new Date().toISOString(),ev:S.ev,est:S.est,rec:S.rec,drk:S.drk};
+ try{const u=URL.createObjectURL(new Blob([JSON.stringify(pac,null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`cheffe-dos-drinks-backup-${hoje()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);try{localStorage.setItem(LSB,String(Date.now()))}catch(e){}dadosUlt();toast(`Backup baixado com ${plural(S.ev.length,'evento','eventos')}.`)}
+ catch(e){copiar(JSON.stringify(pac),'Backup copiado. Cole num e-mail ou no WhatsApp para guardar.')}
+}
+async function restaurarBackup(f){
+ try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.ev))throw 0;
+  const bk={ev:clone(S.ev),est:clone(S.est),rec:clone(S.rec),drk:clone(S.drk)};
+  S.ev=x.ev;S.est=x.est||{};S.rec=x.rec||{};S.drk=x.drk||{};S.estEx=false;refazDrinks();persist();render();
+  toast(`Backup restaurado: ${plural(S.ev.length,'evento','eventos')}.`,()=>{Object.assign(S,bk);refazDrinks();persist();render()});
+ }catch(e){toast('Esse arquivo não é um backup do app da Cheffe.')}
+}
+function modoLocal(){S.mode='local';try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x){S.ev=Array.isArray(x.ev)?x.ev:[];S.est=x.est||{};S.rec=x.rec||{};S.drk=x.drk||{};S.estEx=!!x.estEx}}catch(e){}refazDrinks();render()}
 async function iniciar(){
  let db=null;
  try{db=window.claude&&typeof window.claude.use==='function'?await window.claude.use('db'):null}catch(e){db=null}
@@ -851,7 +889,7 @@ async function iniciar(){
 
 /* ---------- Tela ---------- */
 const VIEWS=['inicio','agenda','cardapio','estoque','fotos'];
-function setSync(){const s=$('#sync');s.className='sync '+S.mode;$('#sync-t').textContent={db:'Salvo na nuvem',local:'Só neste aparelho',carregando:'Conectando…',off:'Sem conexão'}[S.mode]||''}
+function setSync(){$('#dados').hidden=S.mode!=='local';const s=$('#sync');s.className='sync '+S.mode;$('#sync-t').textContent={db:'Salvo na nuvem',local:'Só neste aparelho',carregando:'Conectando…',off:'Sem conexão'}[S.mode]||''}
 function keepFocus(fn){const a=document.activeElement,id=a&&a!==document.body?a.id:'';fn();if(id){const n=document.getElementById(id);if(n&&n!==a)n.focus({preventScroll:true})}}
 function rFotos(){const L=DRALL.filter(d=>d.a===false);$('#sa-l').innerHTML=L.length?L.map(d=>`<li><b>${esc(d.n)}</b><span>${esc(d.d)}</span></li>`).join(''):'<li class="vazio">Nenhum drink sem álcool no cardápio.</li>'}
 function render(){keepFocus(()=>{({inicio:rInicio,agenda:rAgenda,cardapio:rCardapio,estoque:rEstoque,fotos:rFotos})[vista]();if(DD.open)rDet()});setSync()}
@@ -911,13 +949,17 @@ $('#fe-drinks').addEventListener('click',e=>{const b=e.target.closest('[data-d]'
 $('#f-ev').addEventListener('input',prevForm);
 $('#f-ev').addEventListener('submit',ev=>{
  ev.preventDefault();const n=lerForm();
- if(!n.cliente||!n.data){$('#fe-err').hidden=false;return}
+ const er=!n.cliente||!n.data?'Preencha o nome do cliente e a data do evento.':ehBalcao(n)&&n.devolucao&&n.devolucao<n.data?'A devolução do balcão não pode ser antes da data do evento.':n.valor&&n.recebido>n.valor?'O valor já recebido passou do valor fechado.':'';
+ if(er){const x=$('#fe-err');x.textContent=er;x.hidden=false;x.scrollIntoView({block:'nearest'});return}
  const base=editBase||{};n.id=editId||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));n.criado=base.criado||Date.now();if(base.sep)n.sep=base.sep;
  const novo=!editId;FE.close();salvarEv(n);toast(novo?'Evento salvo na agenda.':'Evento atualizado.');
 });
 $('#dr-rec').addEventListener('input',custoDr);
 $$('#v-cardapio [data-ca]').forEach(b=>b.addEventListener('click',()=>{CA.f=b.dataset.ca;$$('#v-cardapio [data-ca]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rCardapio()}));
 $('#nd-abrir').addEventListener('click',abrirND);
+$('#bk-baixar').addEventListener('click',baixarBackup);
+$('#bk-arq').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)restaurarBackup(f);e.target.value=''});
+dadosUlt();
 $('#sa-ver').addEventListener('click',()=>{CA.f='sem';$$('#v-cardapio [data-ca]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.ca==='sem')))});
 $('#cards').addEventListener('click',e=>{if(e.target.closest('#nd-card'))abrirND()});
 $('#fe-servico').addEventListener('change',()=>{modoServ();prevForm()});
