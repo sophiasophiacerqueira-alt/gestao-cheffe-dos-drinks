@@ -11,10 +11,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cheffe">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#051F20">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE ferramenta de trabalho calma e elegante, como o bar montado à noite
    IDEA o balcão da Cheffe: noite verde-escura, LED sálvia sob o tampo, cardápio em menta
@@ -29,7 +29,7 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Arvo,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -95,7 +95,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .top-in{max-width:1240px;margin:auto;min-height:64px;display:flex;align-items:center;gap:18px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mint)}
 .logo svg.i{width:36px;height:36px;stroke-width:1.6}
-.logo b{display:block;font:600 19px/1 Arvo,Georgia,serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.logo b{display:block;font:600 19px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .logo small{display:block;font-size:13px;color:var(--sage);margin-top:3px}
 .nav{display:flex;gap:2px;margin-inline:auto}
 .nav a{padding:12px 12px 10px;font:500 13px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:rgba(218,241,222,.75);border-bottom:1px solid transparent}
@@ -141,7 +141,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .prox>p{color:rgba(218,241,222,.86)}
 .lbl-n{font-size:13px;color:var(--sage)}
 .prox-d{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-.prox-d b{font:600 30px/1.05 Arvo,Georgia,serif;color:var(--mint)}
+.prox-d b{font:600 30px/1.05 "Cormorant Garamond",Georgia,serif;color:var(--mint)}
 .prox-d span{color:rgba(218,241,222,.82)}
 .prox h3{font-size:25px;color:var(--mint)}
 .capsula{margin:0;aspect-ratio:1.74;border-radius:999px;overflow:hidden;border:1px solid rgba(142,182,155,.4);box-shadow:0 0 0 7px rgba(142,182,155,.08)}
@@ -168,7 +168,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ev{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 4px;background:none;border:0;text-align:left;cursor:pointer;color:inherit}
 .ev:hover{background:var(--soft)}
 .dt{display:grid;justify-items:center;line-height:1;color:var(--mut);font-size:13px}
-.dt b{font:600 31px/1 Arvo,Georgia,serif;color:var(--ink);margin:2px 0}
+.dt b{font:600 31px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:2px 0}
 .ev .t{display:block;font-weight:500;line-height:1.3}
 .ev .s{display:block;font-size:14px;color:var(--mut);margin-top:2px}
 .ev .r{display:grid;justify-items:end;gap:6px}
@@ -282,7 +282,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card .ph img,.card .ph svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .card:hover .ph img{transform:scale(1.03)}
 .card .bd{display:grid;gap:6px;padding:14px 16px 16px;flex:1;align-content:start}
-.card .h{font:600 21px/1.08 Arvo,Georgia,serif;text-transform:uppercase;letter-spacing:.05em}
+.card .h{font:600 21px/1.08 "Cormorant Garamond",Georgia,serif;text-transform:uppercase;letter-spacing:.05em}
 .card .d{font-size:14px;color:var(--mut)}
 .card .dose{font-size:14px}
 .card .go{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:var(--ac)}
@@ -295,7 +295,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .regra{max-width:1240px;margin:22px auto 0;font-size:15px;color:var(--mut)}
 </style>
 <section class="view band" id="v-cardapio" hidden>
- <div class="vh"><div><h2>Cardápio</h2><p>Toque num drink para ajustar a receita.</p></div><button class="btn" type="button" id="nd-abrir"><svg class="i" aria-hidden="true"><use href="#i-mais"/></svg>Novo drink</button></div>
+ <div class="vh"><div><h2>Cardápio da casa</h2><p>Os drinks servidos no bar, com e sem álcool, e a receita por dose que o app usa para calcular os insumos. Toque num drink para ajustar a receita.</p></div><button class="btn" type="button" id="nd-abrir"><svg class="i" aria-hidden="true"><use href="#i-mais"/></svg>Novo drink</button></div>
  <div class="tb"><div class="seg" role="group" aria-label="Tipo de drink"><button type="button" data-ca="todos" aria-pressed="true">Todos</button><button type="button" data-ca="com" aria-pressed="false">Com álcool</button><button type="button" data-ca="sem" aria-pressed="false">Sem álcool</button></div></div>
  <div class="cards" id="cards"></div>
 </section>
@@ -359,7 +359,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .vit img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .vit figure:hover img{transform:scale(1.03)}
 .vit figcaption{font-size:14px;color:rgba(218,241,222,.8)}
-.vit figcaption b{display:block;font:600 20px/1.1 Arvo,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+.vit figcaption b{display:block;font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
 @media(max-width:700px){.vit-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(230px,62vw,380px)}.vit-g figure:first-child{grid-column:1/-1}}
 .sa{max-width:1240px;margin:0 auto clamp(30px,4vw,48px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(18px,3vw,30px);background:var(--band);border:1px solid var(--line);border-radius:4px}
 .sa figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--n0)}
@@ -552,76 +552,11 @@ dialog::backdrop{background:rgba(5,31,32,.62)}
 
 <div class="toast" id="toast" popover="manual" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-u" hidden>Desfazer</button></div>
 
-<style id="tema">
-/* TEMA: padrão do Instagram da Cheffe. Preto, verde-menta do logo e branco; títulos em Arvo como o letreiro; nada de brilho, cápsula ou caixa-alta espaçada */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0A0A0A;--sf:#141414;--band:#141414;--ink:#F2F2EF;--mut:#A2A29D;--line:#262626;--ac:#5CD69E;--on:#04120B;--soft:#1B2520;--c2:#2D7353;--warn:#F2BC5E;--warnbg:#2E2410;--n0:#000;--n1:#141414;--n2:#1C1C1C;--sage:#5CD69E;--mint:#F2F2EF}
-h1,h2,h3{font-family:Arvo,Georgia,serif;font-weight:700;letter-spacing:-.01em}
-.btn{border-radius:8px;text-transform:none;letter-spacing:0;font:600 15px/1 Jost,sans-serif}
-.btn.mint{background:var(--ac);border-color:var(--ac);color:var(--on)}
-.btn.ghost-n{border-color:var(--line);color:var(--ink)}
-.btn.out{border-color:var(--line)}
-.mini{text-transform:none;letter-spacing:0;font:600 14px/1.3 Jost,sans-serif;color:var(--mut)}
-.top{background:#000;border-bottom:1px solid var(--line)}
-.logo{color:var(--ink)}
-.logo svg.i{color:var(--ac)}
-.logo b{font:700 17px/1 Arvo,Georgia,serif;letter-spacing:.02em;color:var(--ac)}
-.logo small{color:var(--mut)}
-.nav a{text-transform:none;letter-spacing:0;font:500 15px/1 Jost,sans-serif;color:var(--mut)}
-.nav a[aria-current=page]{color:var(--ink);border-color:var(--ac)}
-.sync{color:var(--mut)}
-.tabs{background:#000;border-top:1px solid var(--line)}
-.tabs a{color:var(--mut)}
-.tabs a[aria-current=page]{color:var(--ink)}
-.tabs a[aria-current=page] span{background:rgba(92,214,158,.16)}
-.hero{background:var(--bg)}
-.hero::after,.vit::after{display:none}
-.hoje{color:var(--mut)}
-.hero h1{color:var(--ink);font-size:clamp(30px,4vw,46px)}
-.prox{background:var(--sf);border:1px solid var(--line);border-radius:10px}
-.prox>p,.prox-d span{color:var(--mut)}
-.prox-d b,.prox h3{color:var(--ink)}
-.lbl-n{color:var(--ac)}
-.capsula{aspect-ratio:16/10;border-radius:10px;border:0;box-shadow:none}
-.kpis{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.kpi svg.i{color:var(--ac);stroke-width:1.3}
-.sec-t,.vh h2,.vit h2,.sa h2,.equipe h2,.dados h2{text-transform:none;letter-spacing:-.01em}
-.sec-t{font-size:clamp(21px,2.4vw,24px)}
-.vh h2{font-size:clamp(28px,3.6vw,40px)}
-.mes h3{font-size:22px}
-.dt b{font-family:Arvo,Georgia,serif;font-size:26px}
-.card,.dados-in,.sa,.vit,.equipe-in,.palco{background:var(--sf);border:1px solid var(--line);border-radius:10px}
-.card{overflow:hidden}
-.card .h{text-transform:none;letter-spacing:0;font:700 18px/1.15 Arvo,Georgia,serif}
-.card .tag{background:var(--ac);color:var(--on)}
-.card.novo{background:transparent}
-.vit,.equipe-in{color:var(--ink)}
-.vit-h p,.equipe p{color:var(--mut);margin-top:6px}
-.vit h2,.equipe h2{color:var(--ink)}
-.vit-g{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
-.vit .ph,.equipe figure,.sa figure{border:0;box-shadow:none;border-radius:8px}
-.vit figure:hover img{transform:none}
-.vit figcaption b{font:700 17px/1.2 Arvo,Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink)}
-.sa p{color:var(--mut)}
-.equipe h2{font-size:clamp(26px,3vw,34px)}
-.st-confirmado{background:var(--ac);color:var(--on)}
-.chip.sa{background:var(--soft);color:var(--ac)}
-.foot{background:#000;border-top:1px solid var(--line);color:var(--mut)}
-.foot a{color:var(--ac)}
-.toast{background:#1C1C1C;border-color:var(--line);color:var(--ink)}
-.toast button{color:var(--ac)}
-dialog{background:var(--sf)}
-dialog::backdrop{background:rgba(0,0,0,.72)}
-.dh,.df{background:var(--sf)}
-.dlg-t{font-size:clamp(24px,3.4vw,30px)}
-.sl figcaption{color:var(--mut)}
-.thumbs button{background:var(--sf)}
-.dr-ph,.card .ph{background:#0B0B0B}
+<style id="ajustes">
+.vit-h p,.equipe p{margin-top:6px}
+.vit figure:not(:has(figcaption))::after{content:"\00a0";display:block;font:600 20px/1.1 "Cormorant Garamond",Georgia,serif}
 .vit-g:has(>figure:nth-child(2):last-child){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-.sa-l{grid-template-columns:minmax(0,1fr);max-width:520px}
-.sa-l li{display:grid;gap:2px}
-.sa-l b{font:700 17px/1.2 Arvo,Georgia,serif}
-.sa-l span{text-align:left;font-size:14px}
-@media(max-width:700px){.vit-g{grid-template-columns:repeat(2,minmax(0,1fr))}.vit-g:has(>figure:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.vit-g:has(>figure:nth-child(2):last-child) figure:first-child{grid-column:auto}}
+@media(max-width:700px){.vit-g:has(>figure:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.vit-g:has(>figure:nth-child(2):last-child) figure:first-child{grid-column:auto}}
 </style>
 <script>
 {
@@ -675,7 +610,7 @@ const DR=[
 {id:'limonada',n:'Limonada suíça',d:'Limão macerado, água ou Sprite, leite condensado e gelo',f:'',a:false,cor:['#EEF3C9','#9DB25A'],r:{limao:1,refri:100,leite:30,gelo:200,copo:1}},
 {id:'maracuja-loko',n:'Maracujá loko',d:'Maracujá, leite condensado, gelo e energético',f:'',a:false,cor:['#F7CF5B','#C9861A'],r:{maracuja:.5,leite:30,energetico:80,gelo:200,copo:1}}];
 let DRALL=DR,DRK=Object.fromEntries(DR.map(d=>[d.id,d]));
-const COR0=['#9FE8C4','#2E8F66'];
+const COR0=['#A9CFB4','#235347'];
 function refazDrinks(){const extra=Object.entries(S.drk||{}).filter(([id,d])=>d&&d.n&&!DR.some(x=>x.id===id)).map(([id,d])=>({id,n:String(d.n),d:String(d.d||''),f:'',a:d.a!==false,meu:true,cor:d.a===false?['#BFE3C8','#3E7766']:COR0,r:d.r||{}}));DRALL=DR.concat(extra.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR')));DRK=Object.fromEntries(DRALL.map(d=>[d.id,d]))}
 const FOTOS=[
 {f:'bar',c:'O bar montado, com o letreiro e a luz verde sob o balcão'},
@@ -731,7 +666,7 @@ function nec(nd,orc){
  const rows=INS.map(i=>{const q=need[i.id]||0,un=q?Math.ceil(q*MARG/i.por-1e-9):0,tem=estq(i.id),falta=Math.max(0,un-tem);return {i,q,un,tem,falta,custo:falta*preco(i.id)}});
  return {evs,rows,custo:rows.reduce((s,r)=>s+r.custo,0)};
 }
-const copo=(s,d)=>{const c=d.cor||COR0;s=String(s).replace(/[^\w-]/g,'');return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc('Copo de '+d.n.toLowerCase())}"><defs><radialGradient id="bg${s}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1D1D1D"/><stop offset="1" stop-color="#0B0B0B"/></radialGradient><linearGradient id="vn${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#bg${s})"/><ellipse cx="200" cy="436" rx="118" ry="13" fill="#000" opacity=".35"/><path d="M127 232 141 418q2 10 14 10h90q12 0 14-10l14-186z" fill="url(#vn${s})"/><ellipse cx="200" cy="232" rx="73" ry="9" fill="${c[0]}" opacity=".85"/><g fill="#fff" opacity=".28"><rect x="150" y="214" width="36" height="32" rx="6" transform="rotate(-14 168 230)"/><rect x="204" y="218" width="34" height="30" rx="6" transform="rotate(10 221 233)"/></g><path d="M238 96 214 300" stroke="#DAF1DE" stroke-width="9" stroke-linecap="round"/><path d="M120 150 140 420q2 12 15 12h90q13 0 15-12l20-270" fill="rgba(218,241,222,.06)" stroke="rgba(218,241,222,.6)" stroke-width="3" stroke-linejoin="round"/><path d="M137 175 152 405" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/><ellipse cx="200" cy="150" rx="80" ry="8" fill="none" stroke="rgba(218,241,222,.6)" stroke-width="3"/></svg>`};
+const copo=(s,d)=>{const c=d.cor||COR0;s=String(s).replace(/[^\w-]/g,'');return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc('Copo de '+d.n.toLowerCase())}"><defs><radialGradient id="bg${s}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#235347"/><stop offset="1" stop-color="#051F20"/></radialGradient><linearGradient id="vn${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#bg${s})"/><ellipse cx="200" cy="436" rx="118" ry="13" fill="#000" opacity=".35"/><path d="M127 232 141 418q2 10 14 10h90q12 0 14-10l14-186z" fill="url(#vn${s})"/><ellipse cx="200" cy="232" rx="73" ry="9" fill="${c[0]}" opacity=".85"/><g fill="#fff" opacity=".28"><rect x="150" y="214" width="36" height="32" rx="6" transform="rotate(-14 168 230)"/><rect x="204" y="218" width="34" height="30" rx="6" transform="rotate(10 221 233)"/></g><path d="M238 96 214 300" stroke="#DAF1DE" stroke-width="9" stroke-linecap="round"/><path d="M120 150 140 420q2 12 15 12h90q13 0 15-12l20-270" fill="rgba(218,241,222,.06)" stroke="rgba(218,241,222,.6)" stroke-width="3" stroke-linejoin="round"/><path d="M137 175 152 405" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/><ellipse cx="200" cy="150" rx="80" ry="8" fill="none" stroke="rgba(218,241,222,.6)" stroke-width="3"/></svg>`};
 
 const chipSt=s=>`<span class="chip st-${esc(s)}">${esc(ST[s]||s||'Sem status')}</span>`;
 const chipSv=e=>ehBalcao(e)?'<span class="chip st-balcao">Aluguel de balcão</span>':'';
